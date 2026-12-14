@@ -1,174 +1,98 @@
 # TransportsTrucks — Contexto de sesión
 
-**Fecha:** 20 de noviembre de 2026
-**Ruta del proyecto:** `C:\Users\TI-DEV\Documents\git_no\TransportsTrucks` (antes en `C:\Users\TI-DEV\Downloads\TransportsTrucks`)
-**Repositorio:** `github.com/snovna-dev/TransportsTrucks` — rama `main`, último commit `01a631d fix: reintento de cargue de archivo`
-**Documento de referencia:** `TransportsTrucks_Resumen_Proyecto_Arquitectura.docx` (estado del proyecto y decisiones de arquitectura, fases 1–16)
+## Corte del proyecto
 
-> Nota: en la nueva ruta, `git status` muestra casi todos los archivos como modificados, pero comparando con `--ignore-cr-at-eol` no hay diferencias reales: solo cambiaron los finales de línea (CRLF de Windows).
+| Referencia | Estado |
+| --- | --- |
+| Fecha de revisión | 14 de diciembre de 2026 |
+| Checkout revisado | `C:\Users\USUARIO\Documents\GitHub\TransportsTrucks` |
+| Rama y base | `develop`, commit `06e1eba` (doble remesa). La revisión incorpora el pie de página de la copia de trabajo. |
+| Versión visible | `0.1.0`, leída desde `package.json` en el layout global |
+| Alcance de uso | Operación interna para una persona y una empresa como alcance original. El modelo admite registros de distintas empresas y el dashboard permite filtrarlos. Las pantallas tienen acceso directo, sin cuentas de usuario ni roles. |
+| Destino de despliegue acordado | Netlify para la aplicación y Clever Cloud como referencia de PostgreSQL |
 
----
+Este archivo refleja el código y la configuración del repositorio en el corte indicado. El [README](README.md) reúne los pasos de arranque y el [diagrama](docs/arquitectura.png) muestra el recorrido de los datos y las carpetas.
 
-## 1. Qué es el proyecto
+## Funcionalidades disponibles
 
-Aplicación web para cargar PDFs de **manifiestos electrónicos de carga** (Colombia, RNDC), extraer sus datos automáticamente y guardarlos estructurados en PostgreSQL, con revisión manual cuando la extracción no es confiable.
+- **Cargue:** formulario de archivos PDF digitales, validación de tamaño, firma PDF y contenido de manifiesto, deduplicación por SHA-256 y reintento del cargue cuando el estado lo permite.
+- **Extracción:** reconstrucción del texto por coordenadas en todas las páginas, detección automática de formato, normalización, validación Zod y evaluación de confianza por campo.
+- **Varios documentos:** agrupación por identidad dentro del PDF, prioridad de la hoja «ORIGINAL» frente a «COPIA» y jobs independientes para los manifiestos distintos. El PDF original se comparte entre los jobs del mismo archivo.
+- **Varias remesas:** los lectores por coordenadas RNDC y OPL separan filas y conservan el producto, la cantidad, las partes y el tomador de póliza de cada remesa.
+- **Revisión:** listado de pendientes y errores, vista de PDF y formulario, borradores, auditoría de cambios, aprobación y reextracción desde el archivo almacenado.
+- **Consulta:** listado con búsqueda, detalle del viaje, remesas, entidades, correcciones y acceso al PDF. El dashboard agrega viajes, pagos y carga por mes, empresa, ruta, placa y conductor. La exportación CSV usa los filtros de fecha, empresa, placa y conductor del dashboard.
 
-- Usuario: **una sola persona, una sola empresa**. **Sin login ni roles.**
-- Volumen: unos **7–8 manifiestos al mes**.
-- Los PDF son digitales (con texto extraíble); no se usa OCR.
+## Responsabilidades del código
 
-### Stack
-| Componente | Tecnología |
-|---|---|
-| Web / API | Next.js 16.3.4 (App Router), React 19, TypeScript 5.9 |
-| BD | PostgreSQL en Clever Cloud, Prisma 7.10 con `@prisma/adapter-pg` (cliente generado en `src/generated/prisma`) |
-| PDF | `unpdf` (se descartó `pdf-parse`) |
-| Validación | Zod 4 |
-| Almacenamiento PDF | Google Drive (pendiente de pasar a OAuth con cuenta personal) |
-| Cola | Google Cloud Pub/Sub (pendiente) |
-| Worker | Cloud Run según el documento (pendiente; ver decisión abierta) |
-| Despliegue web | **Netlify** (confirmado por el usuario) |
-| Estilos | Tailwind 4 instalado, pero sin configurar |
+| Área | Archivos o carpetas |
+| --- | --- |
+| Pantallas y navegación | `src/app/manifests/` para cargue, consulta y revisión. `src/app/dashboard/` para reportes. `src/app/layout.tsx` comparte navegación y pie de página. |
+| API HTTP | `src/app/api/manifests/` para cargue, `src/app/api/manifest-jobs/` para estado, PDF, revisión y worker, `src/app/api/dashboard/` para exportación y `src/app/api/google/` para configuración de Drive. |
+| Componentes | `src/components/manifests/` incluye formulario, listado de jobs, estado, revisión y enlaces a los documentos de un PDF. `src/components/dashboard/` incluye filtros y visualización de agregados. |
+| Orquestación | `manifest-job.service.ts` gestiona cargues y metadatos. `processing.service.ts` reclama jobs, obtiene el PDF y decide guardar o enviar a revisión. |
+| Extracción y reglas | `extraction.service.ts` agrupa páginas y evalúa datos. `src/lib/manifiestos_parser/` contiene el verificador documental y los lectores por variante. `src/lib/manifest-fields.ts` define etiquetas, tipos y obligatoriedad. |
+| Revisión y escritura | `review.service.ts` aplica correcciones y guarda la auditoría. `manifest.service.ts` actualiza manifiesto, remesas y relaciones. `stored-extraction.ts` adapta el borrador JSON versionado. |
+| Consultas | `dashboard.service.ts` selecciona y agrega los manifiestos filtrados. El CSV mantiene una fila por manifiesto y representa los datos de sus remesas en orden. |
+| Adaptadores | `src/lib/storage/` abstrae el almacenamiento. `prisma.ts` crea el cliente de forma perezosa. `pubsub.ts` publica al primer uso. `google-drive.ts` y `google-oauth.ts` implementan el acceso a Drive. |
+| Contratos y base | `src/schemas/` y `src/types/` contienen los contratos. `prisma/` guarda el esquema SQL declarativo y el archivo de actualización. `src/generated/prisma/` es el cliente generado. |
 
-Con Clever Cloud se usa `npx prisma db push` + `npx prisma generate` (no `migrate dev`, porque no hay permisos para la shadow database).
+Los scripts de diagnóstico de PDF y persistencia se encuentran junto al código de `src/lib/manifiestos_parser/` y `src/services/`. Se ejecutan mediante los comandos del [README](README.md).
 
----
+## Flujo operativo
 
-## 2. Estructura actual
+1. El endpoint de cargue recibe un archivo en una petición `multipart/form-data`. El tamaño predeterminado es de 4 MiB y el PDF debe contener al menos una página que pase el filtro de manifiesto. El filtro combina la palabra «MANIFIESTO» con al menos tres conceptos de pago entre valor total, retención, neto a pagar, anticipo y saldo.
+2. Se calcula el hash del archivo y se crea o reutiliza el `ManifestJob` raíz. En un reintento se reutiliza la ubicación del PDF si ya está registrada. Después de guardar el original, el job queda en `QUEUED`.
+3. En modo `sync` se llama a `processManifestJob` con el PDF leído durante el cargue. En modo `pubsub` se publica el ID y el worker HTTP recupera el archivo del proveedor registrado. El reclamo condicional cambia el job a `PROCESSING`, registra el inicio e incrementa `attempts`.
+4. `extractManifestsFromPdfData` agrupa páginas por número de manifiesto. Cuando falta el número, puede usar la autorización o el contenido de páginas etiquetadas. Elige el original si está disponible. Los jobs hijos apuntan al raíz mediante `sourceJobId` y registran la página preferida en `firstPage`, con numeración a partir de 1.
+5. Cada job guarda `rawText` de sus páginas asociadas, `extractedJson`, la variante y `overallConfidence`. Si hay campos bloqueantes o una validación de negocio requiere intervención, conserva el borrador y pasa a `REVIEW_REQUIRED`. Los fallos de almacenamiento o procesamiento se muestran como `ERROR`.
+6. El guardado automático y la aprobación manual convergen en `persistManifest`. La transacción escribe el registro definitivo y su carga, actualiza el registro de procesamiento y vincula el job al manifiesto con estado `COMPLETED`.
 
-```
-prisma/schema.prisma
-prisma.config.ts
-src/
-  app/
-    layout.tsx                         ✔ html/body
-    manifests/upload/page.tsx          ✔ pantalla de cargue
-    manifests/page.tsx                 ✘ VACÍO
-    manifests/[id]/page.tsx            ✘ VACÍO
-    api/manifests/upload/route.ts      ✔ endpoint de cargue
-  components/manifests/
-    ManifestUploadForm.tsx             ✔
-    ManifestReview.tsx / ManifestStatus.tsx / ManifestTable.tsx / ManifestUpload.tsx  ✘ VACÍOS
-  lib/
-    prisma.ts                          cliente Prisma (singleton)
-    google-drive.ts                    subida con CUENTA DE SERVICIO (falla: sin cuota)
-    pubsub.ts                          publica { jobId }
-    manifiestos_parser/
-      pdf.ts                           extracción con unpdf + reconstrucción de layout por X/Y; SOLO página 1
-      section-parser.ts                normalización y detección de secciones
-      manifest-field-aliases.ts        diccionario de alias de etiquetas
-      manifest-parser.ts               parser general (Tanques del Nordeste) + delega a Pacar
-      pacar-variant-parser.ts          parser de Transportes Pacar S.A.S.
-      test-pdf.ts / test-parser-variants.ts
-  schemas/manifest-extraction.schema.ts   esquema Zod canónico + umbrales de confianza
-  services/
-    extraction.service.ts              PDF → extracción + confianza + campos de revisión
-    manifest.service.ts                persistManifest(): upserts en transacción
-    manifest-job.service.ts            create/retry de ManifestJob, storage, QUEUED, ERROR
-    processing.service.ts              FLUJO VIEJO: recibe Buffer y persiste Manifest directo
-    test-*.ts                          scripts de prueba (npm run test:*)
-  types/manifest-extraction.ts, manifest-job.ts
-.env.example                           ✘ VACÍO
-```
+### Estados y recuperación
 
-### Modelos Prisma
-`Company`, `Driver`, `VehicleHolder`, `ManifestHolder`, `Vehicle`, `PersonOrCompany` (remitente / destinatario / propietario de la carga), `Manifest`, `Cargo` (1:1 con Manifest), `ManifestProcessing` (1:1 con Manifest), `ManifestJob`.
-Enums: `ManifestStatus`, `ManifestJobStatus` (UPLOADED, QUEUED, PROCESSING, COMPLETED, REVIEW_REQUIRED, ERROR), `ExtractionReviewStatus`.
+| Estado del job | Comportamiento |
+| --- | --- |
+| `UPLOADED` | Cargue registrado. El flujo prepara el archivo y permite reintentar. |
+| `QUEUED` | Archivo almacenado, listo para reclamo. Un nuevo cargue del mismo PDF puede reintentarlo en modo síncrono. |
+| `PROCESSING` | Intento en curso. Un job con inicio de más de 5 minutos puede ser reclamado de nuevo. |
+| `REVIEW_REQUIRED` | Borrador pendiente. Admite guardar correcciones, aprobar o volver a extraer. |
+| `COMPLETED` | Manifiesto vinculado. La reextracción forzada deja disponible el registro anterior hasta una nueva confirmación. |
+| `ERROR` | El cargue conserva el mensaje de error y admite reintento. |
 
-`Manifest.manifestNumber` y `Manifest.authorizationNumber` son **obligatorios y únicos**.
+Un duplicado vigente devuelve su estado y los documentos conocidos. El worker confirma con HTTP 200 un error ya registrado por el proceso, de modo que el reintento se gestiona desde el cargue y sus estados.
 
----
+## Reglas de revisión y persistencia
 
-## 3. Flujo implementado hoy
+- El umbral de guardado automático es superior a 0.95. La escala de extracción clasifica `0.75–0.95` como `SAVE_FOR_REVIEW` y valores menores a `0.75` como `MANUAL_REVIEW`. El proceso usa los campos bloqueantes y las validaciones de negocio para decidir el estado del job.
+- El catálogo distingue campos obligatorios, esperados y opcionales. Un opcional verificable ausente, como SOAT o semirremolque, puede quedar vacío. La autorización es opcional y única cuando se registra. La extracción en una página asociada se marca para confirmación.
+- La pantalla muestra los campos observados y permite desplegar el formulario completo. La edición queda con fuente `USER` y confianza 1. La auditoría conserva ruta del campo, valor anterior, valor nuevo y confianza original.
+- El número de manifiesto identifica el registro al actualizarlo. Si la autorización nueva está ausente, se mantiene la que ya estaba registrada. En PDF con varios jobs, una autorización de otro manifiesto requiere revisión.
+- Cada `Cargo` tiene una posición dentro de su `Manifest`, con clave única `(manifestId, position)`. Las extracciones tabulares actualizan las posiciones de su lista completa. Los borradores antiguos que carecen de lista adicional actualizan la primera posición y conservan las demás.
+- Se validan los límites de longitud del número de remesa, el tomador de póliza y el producto transportado antes de escribir. Esto permite identificar el campo a corregir en revisión.
+- `ManifestProcessing` conserva la última extracción guardada por manifiesto. El contador de intentos y el historial de correcciones se conservan en el job y en `ManifestFieldCorrection`, respectivamente.
 
-1. `POST /api/manifests/upload` (multipart, campo `file`): valida que exista, que no esté vacío, ≤ 20 MB y con firma `%PDF-`.
-2. Calcula SHA-256 → `createManifestJob` (idempotencia por `fileHash` único).
-   - Si el job existente está en UPLOADED o ERROR → se permite reintento.
-   - Si está en QUEUED, PROCESSING, COMPLETED o REVIEW_REQUIRED → devuelve `duplicate: true`.
-3. Sube a Drive (reutiliza `driveFileId` si ya existía) → `QUEUED` → publica `{ jobId }` en Pub/Sub.
-4. **Nadie consume el mensaje todavía (no hay worker).**
+### Entidades
 
-### Extracción y confianza
-- Cada campo es `{ value, confidence, source: "PDF_TEXT", section, matchedLabel }`.
-- La confianza global es la **mínima entre los campos obligatorios** (`REQUIRED_FIELDS` en `extraction.service.ts`).
-- Más de 0.95 → `AUTO_SAVE`; entre 0.75 y 0.95 → `SAVE_FOR_REVIEW`; menos de 0.75 → `MANUAL_REVIEW`. Cualquier campo obligatorio marcado como bloqueante → REVIEW_REQUIRED.
+`Manifest` relaciona `Company`, `Driver`, `Vehicle`, `ManifestHolder`, `VehicleHolder` y `PersonOrCompany`. Las partes de la carga se representan con `PersonOrCompany`, tanto en el manifiesto principal como en cada fila de `Cargo`. Un manifiesto puede tener varios `ManifestJob` a lo largo del tiempo. Cada corrección se liga a un job y se enlaza con el manifiesto al confirmarlo. [Esquema de datos](prisma/schema.prisma)
 
-### Variantes probadas (3)
-| PDF | Manifiesto | Autorización | Remesa | Resultado |
-|---|---|---|---|---|
-| SON325 MANIFIESTOO.pdf | 2600987201699M | 114286760 | 086149 | OK (55/62 campos con más de 95 %) |
-| MANI SON 325.pdf | 2500987192647M | 99558688 | 075211 | OK (55/62) |
-| MANIFIESTO DANIEL.pdf (Pacar, 2 páginas) | 0104036004 - 0 | no aparece en la página 1 | 0104036011 | REVIEW_REQUIRED (50/62) |
+## Configuración por entorno
 
-Regla: **no inventar la autorización** si no aparece.
+| Tema | Configuración actual |
+| --- | --- |
+| Conexión | `DATABASE_URL` se lee desde `.env.local` o `.env`. `DATABASE_POOL_MAX` vale 2 por defecto. |
+| PDF | `db` en PostgreSQL es el proveedor predeterminado. `local` escribe en el directorio configurado. `drive` usa OAuth o cuenta de servicio según la configuración de Google. |
+| Procesamiento | `sync` es el modo predeterminado. `pubsub` requiere proyecto, topic, credenciales, suscripción push y `WORKER_SECRET`. El receptor implementado es una ruta de la propia aplicación Next.js. |
+| Límites | `MAX_UPLOAD_MB` vale 4 por defecto. Las rutas de cargue, worker y reintento declaran `maxDuration=26`. La plataforma de despliegue determina el límite efectivo. |
+| Actualización de esquema | Usa `db:push` para una base nueva. Para una base con el esquema anterior a la doble remesa y a los PDF con varios manifiestos, aplica el SQL de actualización junto con el código correspondiente. |
 
----
+Las variables de Drive y Pub/Sub se completan por entorno. La verificación de esta sesión se centró en el checkout local. Consulta los valores y comandos en el [README](README.md) y en el [SQL de actualización](prisma/upgrade-pdf-manifests.sql).
 
-## 4. Problemas y brechas detectadas
+## Verificación de este corte
 
-1. **No existe el worker** que consume Pub/Sub.
-2. `processing.service.ts` sigue el flujo viejo: no usa `ManifestJob` y, cuando el resultado es REVIEW_REQUIRED, no guarda `rawText`, `extractedJson` ni `overallConfidence` en el job.
-3. `ManifestProcessing` es 1:1 con `Manifest`; el documento quiere que sea un historial de intentos ligado a `ManifestJob` (1:N).
-4. `Cargo` es 1:1 con `Manifest`; el documento recomienda pasar a `Remittance` 1:N (manifiestos multiparada o de ida y regreso, según la Resolución 20263040016075 de MinTransporte).
-5. `upsertVehicle` exige `semiTrailerPlate`, SOAT, etc. **El usuario confirma que en algunas variantes esos datos no existen**, así que hay que volverlos opcionales. Lo mismo puede pasar con `authorizationNumber` (obligatorio y único en la BD).
-6. **Los archivos OAuth que menciona el documento (Fase 9) no están en el repo:** `src/lib/google-oauth.ts`, `src/app/api/google/drive/authorize/route.ts`, `src/app/api/google/drive/callback/route.ts`, `scripts/setup-google-drive.ts`.
-7. **Google no está configurado todavía** (ni la cuenta, ni OAuth, ni el topic o la suscripción de Pub/Sub, ni Cloud Run).
-8. Hay componentes y páginas vacíos (listado, detalle, revisión, estado, tabla) y `.env.example` está vacío.
-9. Tailwind está instalado, pero faltan `globals.css`, la configuración de PostCSS y `next.config`. El `tsconfig` incluye solo `src/**/*.ts`, así que los `.tsx` no se revisan con TypeScript.
-10. `pubsub.ts` lanza un error al importarse si falta `GOOGLE_CLOUD_PROJECT_ID`.
-11. **Netlify:** las funciones (AWS Lambda) tienen un límite de **6 MB por petición** y un tiempo de ejecución de unos 10 s, extensible a unos 26 s. El límite actual de 20 MB del cargue no es viable allí.
+| Comprobación | Resultado |
+| --- | --- |
+| TypeScript | `npm run typecheck -- --incremental false` pasó. |
+| Esquema Prisma | `npm run db:validate` pasó con una URL de prueba. |
+| Regresión de tablas RNDC | La prueba sintética confirmó dos remesas con productos, partes y dueño de póliza correctos. |
+| Regresión de documentos del PDF | La prueba sintética confirmó que se usa el original de un manifiesto con copia y se conserva otro manifiesto distinto del mismo PDF. |
 
----
-
-## 5. Respuestas del usuario (confirmadas)
-
-| Tema | Respuesta |
-|---|---|
-| Despliegue web | Netlify |
-| Usuarios | Una persona, una empresa |
-| Login / roles | No |
-| Variantes PDF | 3 por ahora |
-| Campos faltantes (semirremolque, autorización, etc.) | Sí puede pasar; en algunas variantes no existen |
-| Pantalla de revisión | Corregir **solo los campos de baja confianza** |
-| Reenvío de un manifiesto existente | **Sobrescribir** el existente |
-| Google Cloud / Drive | Aún no configurado |
-
----
-
-## 6. Decisiones del documento de arquitectura
-
-- Worker: Cloud Run con suscripción **push** de Pub/Sub, OIDC, reclamo atómico del job, idempotente, con dead-letter. Carpeta `worker/` en el mismo repo, reutilizando parser y servicios.
-- `processing.service` se conserva y pasa a `processManifestJob(jobId)`.
-- `ManifestJob` = estado actual; `ManifestProcessing` = historial de intentos (attempt_number, status, confidence, parser_version, error, snapshot).
-- `Manifest` 1:N `Remittance` (cada remesa con su remitente, destinatario y propietario).
-- Revisión: dos paneles (PDF y datos), mostrar todo, resaltar lo dudoso, auditar las correcciones (original, corregido, fecha, campo, fuente USER).
-- Rutas propuestas: `/manifests/review`, `/manifests/review/[jobId]`, `/manifests`, `/manifests/[id]`. API: `GET /api/manifest-jobs`, `GET /api/manifest-jobs/[id]`, `PATCH /api/manifest-jobs/[id]/review`, `POST /api/manifest-jobs/[id]/complete`.
-- Drive: OAuth 2.0 con la cuenta personal (refresh token), scope `drive.file`. Variables: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REDIRECT_URI`, `GOOGLE_OAUTH_REFRESH_TOKEN`, `GOOGLE_DRIVE_FOLDER_ID`.
-- PDF original: servirlo por un endpoint controlado, no por un enlace público de Drive.
-
----
-
-## 7. Conflictos abiertos (pendientes de decisión del usuario)
-
-1. **Sobrescribir o bloquear:** el usuario quiere sobrescribir; el documento dice no sobrescribir y marcar posible duplicado. → Definir.
-2. **Revisión:** el usuario quiere corregir solo los campos de baja confianza; el documento dice mostrar todos y permitir editar cualquiera. Propuesta: mostrar todo, exigir solo los marcados y dejar los demás editables.
-3. **Auditoría sin login:** guardar original, corregido, campo, fecha y fuente USER, sin usuario.
-4. **Tamaño de los PDF en Netlify:** confirmar el tamaño típico. Si es menor de 4–5 MB, bajar el límite; si no, subir directo desde el navegador a Drive.
-5. **Worker:** Cloud Run + Pub/Sub (documento) o algo más simple: procesar en la misma petición o con una tarea en segundo plano de Netlify, dado el volumen bajo y que Google no está configurado.
-6. **Autorización en el PDF de DANIEL:** ¿está en la página 2 o no existe? ¿El usuario la escribe en la revisión o se permite guardar el manifiesto sin ella (volverla opcional)? ¿Qué otros campos pueden faltar?
-7. **Remesas 1:N:** ¿se cambia ya? ¿Hay algún PDF multiparada de ejemplo?
-8. **Material de prueba:** copiar los 3 PDF a `samples/` y tener un `.env.local` con `DATABASE_URL`.
-9. **Orden de trabajo propuesto** (sin depender de Google): modelo de remesas y campos opcionales → `processing.service` basado en `ManifestJob` → revisión → consulta → almacenamiento intercambiable → Drive OAuth → worker.
-
----
-
-## 8. Comandos útiles
-
-```powershell
-npm run dev
-npx prisma db push
-npx prisma generate
-npm run test:parser:variants -- "ruta\SON325 MANIFIESTOO.pdf" "ruta\MANI SON 325.pdf" "ruta\MANIFIESTO DANIEL.pdf"
-npm run test:extraction
-npm run test:manifest-job
-```
+En la sesión de implementación se probó el caso MF 93637 en una base aislada. La reextracción guardó el manifiesto una sola vez, tomando el original de la página 2, con sus dos remesas. En este corte la cobertura automatizada disponible usa datos sintéticos del repositorio.
