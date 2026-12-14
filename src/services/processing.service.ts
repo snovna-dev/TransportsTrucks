@@ -119,7 +119,11 @@ export async function processManifestJob(
         });
 
         if (result.blockingReviewFields.length > 0) {
-            await markReviewRequired(jobId, null);
+            const remittanceCount = result.remittanceCount ?? 0;
+            const message = remittanceCount > 1
+                ? `El PDF contiene ${remittanceCount} remesas. El registro admite una remesa por manifiesto. Verifica la remesa precargada con el PDF original.`
+                : null;
+            await markReviewRequired(jobId, message);
             return {
                 jobId,
                 status: ManifestJobStatus.REVIEW_REQUIRED,

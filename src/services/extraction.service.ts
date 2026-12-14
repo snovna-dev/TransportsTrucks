@@ -52,6 +52,8 @@ export interface ExtractionServiceResult extends ExtractionEvaluation {
   hasText: boolean;
   /** Formato de PDF detectado (OPL, RNDC_B, PACAR, TANQUES o DESCONOCIDO). */
   variant: ManifestVariant;
+  /** Número de filas detectadas cuando el lector de RNDC identifica la tabla de remesas. */
+  remittanceCount?: number;
 }
 
 /** Campos sin los cuales no se puede guardar el Manifest. */
@@ -185,10 +187,12 @@ export async function extractManifestFromPdf(
 export function extractManifestFromPdfData(pdf: PdfExtractionResult): ExtractionServiceResult {
   let extraction: ManifestExtraction;
   let variant: ManifestVariant;
+  let remittanceCount: number | undefined;
   try {
     const parsed = parseManifestDocument({ text: pdf.text, firstPageItems: pdf.items[0] });
     extraction = validateExtraction(parsed.extraction);
     variant = parsed.variant;
+    remittanceCount = parsed.remittanceCount;
   } catch (error) {
     throw new Error("No fue posible validar la extracción del manifiesto.", {
       cause: error,
@@ -196,6 +200,10 @@ export function extractManifestFromPdfData(pdf: PdfExtractionResult): Extraction
   }
 
   completeFromOtherPages(extraction, pdf.pageTexts);
+  if (remittanceCount !== undefined && remittanceCount > 1) {
+    const remittance = extraction.cargo.remittanceNumber;
+    remittance.confidence = Math.min(remittance.confidence, FIELD_CONFIDENCE_OK);
+  }
 
   return {
     extraction,
@@ -203,6 +211,7 @@ export function extractManifestFromPdfData(pdf: PdfExtractionResult): Extraction
     pageCount: pdf.pageCount,
     hasText: pdf.hasText,
     variant,
+    remittanceCount,
     ...evaluateExtraction(extraction),
   };
 }

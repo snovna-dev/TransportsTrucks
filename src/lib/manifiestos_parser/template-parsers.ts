@@ -427,7 +427,100 @@ export function isRndcBTemplate(items: GridItem[]): boolean {
   return Boolean(findLabel(items, /^NRO\.REMESA$/) && findLabel(items, /^F\.VENCIM\/SOAT$/));
 }
 
-export function parseRndcBTemplate(items: GridItem[]): ManifestExtraction {
+const PARTY_DETAILS_HEADER = /^IDENTIFICACION - NOMBRE\b/;
+const PARTY_ID_AND_NAME = /^(\d{5,12}(?:-\d)?)\s*[-–—]\s*([^|]+)/;
+
+function readRndcBCargo(items: GridItem[]) {
+  const anchor = findLabel(items, /^NRO\.REMESA$/);
+  const payment = findLabel(items, /^VALORES$/);
+  const cargo = readTable(
+    items,
+    anchor,
+    [
+      { key: "remittance", pattern: /^NRO\.REMESA$/ },
+      { key: "unit", pattern: /^UNIDAD ?MEDIDA$/ },
+      { key: "quantity", pattern: /^CANTIDAD$/ },
+      { key: "nature", pattern: /^NATURALEZA(?: CARGA)?$/ },
+      { key: "product", pattern: /^EMPAQUE/ },
+      { key: "senderId", pattern: /^NIT\/CC$/ },
+      { key: "senderName", pattern: /^NOMBRE\/RAZON SOCIAL$/ },
+      { key: "senderDetails", pattern: PARTY_DETAILS_HEADER },
+      { key: "recipientId", pattern: /^NIT\/CC$/ },
+      { key: "recipientName", pattern: /^NOMBRE\/RAZON SOCIAL$/ },
+      { key: "recipientDetails", pattern: PARTY_DETAILS_HEADER },
+      { key: "owner", pattern: /^DUENO POLIZA$/ },
+    ],
+    {
+      align: "overlap",
+      depth: anchor && payment && payment.y < anchor.y ? anchor.y - payment.y - 2 : 40,
+      extraHeaders: items.filter((item) => /^DUENO POLIZA$/.test(item.norm)),
+    },
+  );
+
+  const remittances = (cargo.remittance ?? []).filter((item) => isDigits(item.text));
+  const [first, second] = remittances;
+  if (first && second) {
+    // Los nombres y el dueño de póliza pueden empezar por encima del número de
+    // remesa. Ubica el inicio de la segunda fila antes de unir textos de una celda.
+    const midpoint = (first.y + second.y) / 2;
+    const rowStarts = [
+      ...(cargo.unit ?? []),
+      ...(cargo.quantity ?? []),
+      ...(cargo.nature ?? []),
+      ...(cargo.owner ?? []),
+      ...(cargo.senderId ?? []),
+      ...(cargo.recipientId ?? []),
+      ...(cargo.senderDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
+      ...(cargo.recipientDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
+    ];
+    const secondRowTop = Math.max(second.y, ...rowStarts.filter((item) => item.y < midpoint).map((item) => item.y));
+    for (const key of Object.keys(cargo) as Array<keyof typeof cargo>) {
+      cargo[key] = cargo[key]?.filter((item) => item.y > secondRowTop);
+    }
+  }
+
+  return { cargo, remittanceCount: remittances.length };
+}
+
+function readRndcBParty(details: GridItem[] | undefined, id: GridItem[] | undefined, name: GridItem[] | undefined) {
+  const combined = cellText(details)?.match(PARTY_ID_AND_NAME);
+  return combined
+    ? { id: combined[1]!, name: clean(combined[2]) }
+    : { id: firstNumber(cellText(id)), name: clean(cellText(name)) };
+}
+
+function readRndcBProduct(items: GridItem[]) {
+  // En una celda combinada, el PDF puede conservar las coordenadas de cada
+  // subcolumna. La posición del código separa el empaque de la descripción.
+  const first = items[0];
+  const codeItem = first && items.find(
+    (item) => first.y - item.y <= 3 && item.x > first.x + 3 && /^\d{3,}\b/.test(item.text),
+  );
+  if (codeItem) {
+    const left = cellText(items.filter((item) => item.x < codeItem.x - 2));
+    const right = cellText(items.filter((item) => item.x >= codeItem.x - 2));
+    return {
+      packaging: clean(left?.replace(/\bCONTENED\s+OR\b/gi, "CONTENEDOR")),
+      productCode: codeItem.text.match(/^\d{3,}/)?.[0] ?? null,
+      description: clean(right?.replace(/^\d{3,}\s*/, "")),
+    };
+  }
+
+  const rows = groupRows(items);
+  const firstRow = rows[0]?.match(/^(.*?)\s*(\d{3,})\s*(.*)$/);
+  return {
+    packaging: clean(firstRow ? firstRow[1] : rows[0]),
+    productCode: firstRow?.[2] ?? null,
+    description: clean(
+      [firstRow?.[3] ?? "", ...rows.slice(1)]
+        .join(" ")
+        .replace(/\bCONTENED\s+OR\b/gi, "CONTENEDOR")
+        .replace(/^CONTENED\s+(?=CONTENEDOR\b)/i, ""),
+    ),
+  };
+}
+
+export function parseRndcBTemplate(items: GridItem[]): { extraction: ManifestExtraction; remittanceCount: number } {
   const company = readCompany(items);
   const address = clean(valueBelow(items, company.nitLabel, { maxDy: 22, requireOverlap: true })?.text);
   const city = clean(valueBelow(items, company.phoneItem, { maxDy: 22, requireOverlap: true })?.text);
@@ -476,43 +569,10 @@ export function parseRndcBTemplate(items: GridItem[]): ManifestExtraction {
     { align: "overlap", depth: 12 },
   );
 
-  const cargoAnchor = findLabel(items, /^NRO\.REMESA$/);
-  const paymentHeading = findLabel(items, /^VALORES$/);
-  const cargo = readTable(
-    items,
-    cargoAnchor,
-    [
-      { key: "remittance", pattern: /^NRO\.REMESA$/ },
-      { key: "unit", pattern: /^UNIDAD ?MEDIDA$/ },
-      { key: "quantity", pattern: /^CANTIDAD$/ },
-      { key: "nature", pattern: /^NATURALEZA$/ },
-      { key: "product", pattern: /^EMPAQUE/ },
-      { key: "senderId", pattern: /^NIT\/CC$/ },
-      { key: "senderName", pattern: /^NOMBRE\/RAZON SOCIAL$/ },
-      { key: "recipientId", pattern: /^NIT\/CC$/ },
-      { key: "recipientName", pattern: /^NOMBRE\/RAZON SOCIAL$/ },
-      { key: "owner", pattern: /^DUENO POLIZA$/ },
-    ],
-    {
-      align: "overlap",
-      depth: cargoAnchor && paymentHeading ? cargoAnchor.y - paymentHeading.y - 2 : 40,
-      extraHeaders: items.filter((item) => /^DUENO POLIZA$/.test(item.norm)),
-    },
-  );
+  const { cargo, remittanceCount } = readRndcBCargo(items);
+  const { packaging, productCode, description } = readRndcBProduct(cargo.product ?? []);
 
-  // "Empaque - Producto Transportado": renglón 1 = empaque + código, siguientes = descripción.
-  const productRows = cargo.product ? groupRows(cargo.product) : [];
-  const firstRow = productRows[0]?.match(/^(.*?)\s*(\d{3,})\s*(.*)$/);
-  const packaging = clean(firstRow ? firstRow[1] : productRows[0]);
-  const productCode = firstRow ? firstRow[2]! : null;
-  const description = clean(
-    [firstRow?.[3] ?? "", ...productRows.slice(1)]
-      .join(" ")
-      .replace(/\bCONTENED\s+OR\b/gi, "CONTENEDOR")
-      .replace(/^CONTENED\s+(?=CONTENEDOR\b)/i, ""),
-  );
-
-  return finish({
+  const extraction = finish({
     company: {
       nit: field(company.nit, "HEADER", "NIT", isNit),
       name: field(company.name, "HEADER", "Empresa"),
@@ -535,8 +595,8 @@ export function parseRndcBTemplate(items: GridItem[]): ManifestExtraction {
     driver,
     vehicleHolder,
     vehicle: readVehicle(vehicle),
-    sender: { id: firstNumber(cellText(cargo.senderId)), name: clean(cellText(cargo.senderName)) },
-    recipient: { id: firstNumber(cellText(cargo.recipientId)), name: clean(cellText(cargo.recipientName)) },
+    sender: readRndcBParty(cargo.senderDetails, cargo.senderId, cargo.senderName),
+    recipient: readRndcBParty(cargo.recipientDetails, cargo.recipientId, cargo.recipientName),
     cargo: {
       remittanceNumber: field(clean(cellText(cargo.remittance)), "CARGO", "Nro.Remesa", isDigits),
       measurementUnit: field(clean(cellText(cargo.unit))?.toUpperCase(), "CARGO", "Unidad de medida"),
@@ -547,4 +607,5 @@ export function parseRndcBTemplate(items: GridItem[]): ManifestExtraction {
       transportedProduct: field(description, "CARGO", "Producto transportado"),
     },
   });
+  return { extraction, remittanceCount };
 }

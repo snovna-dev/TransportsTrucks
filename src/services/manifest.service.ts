@@ -1,4 +1,5 @@
 import type { ExtractionServiceResult } from "./extraction.service";
+import { getFieldLabel } from "../lib/manifest-fields";
 import { prisma } from "../lib/prisma";
 import {
     ExtractionReviewStatus,
@@ -61,6 +62,12 @@ function toUtcDate(value: string, path: string): Date {
 
 function optionalDate(field: ExtractedField<string>, path: string): Date | null {
     return field.value ? toUtcDate(field.value, path) : null;
+}
+
+function validateTextLength(value: string | null, maxLength: number, path: string) {
+    if (value !== null && [...value].length > maxLength) {
+        throw new ManifestValidationError(`El campo "${getFieldLabel(path)}" admite hasta ${maxLength} caracteres.`);
+    }
 }
 
 /** Copia al `update` solo los valores presentes para no borrar datos ya conocidos. */
@@ -239,6 +246,9 @@ export async function persistManifest(
             `La extracción tiene ${extractionResult.blockingReviewFields.length} campo(s) obligatorio(s) pendientes de revisión.`,
         );
     }
+
+    validateTextLength(extraction.manifest.policyOwnerName.value, 200, "manifest.policyOwnerName");
+    validateTextLength(extraction.cargo.transportedProduct.value, 300, "cargo.transportedProduct");
 
     const manifestStatus = ManifestStatus.COMPLETED;
     const reviewStatus = input.reviewed

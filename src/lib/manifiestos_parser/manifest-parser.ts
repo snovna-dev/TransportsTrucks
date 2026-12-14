@@ -1179,7 +1179,7 @@ function mergeExtractions(primary: ManifestExtraction, fallback: ManifestExtract
 export function parseManifestDocument(input: {
   text: string;
   firstPageItems?: StructuredTextItem[];
-}): { extraction: ManifestExtraction; variant: ManifestVariant } {
+}): { extraction: ManifestExtraction; variant: ManifestVariant; remittanceCount?: number } {
   const lines = parseSections(input.text).lines;
   const grid = input.firstPageItems ? toGridItems(input.firstPageItems) : [];
 
@@ -1192,14 +1192,16 @@ export function parseManifestDocument(input: {
     // coordenadas generaliza a otros manifiestos del mismo formato.
     const pacar = ManifestExtractionSchema.parse(parsePacar(lines));
     if (grid.length > 0 && isRndcBTemplate(grid)) {
-      const generic = ManifestExtractionSchema.parse(parseRndcBTemplate(grid));
-      return { variant: "PACAR", extraction: mergeExtractions(pacar, generic) };
+      const { extraction, remittanceCount } = parseRndcBTemplate(grid);
+      const generic = ManifestExtractionSchema.parse(extraction);
+      return { variant: "PACAR", extraction: mergeExtractions(pacar, generic), remittanceCount };
     }
     return { variant: "PACAR", extraction: pacar };
   }
 
   if (grid.length > 0 && isRndcBTemplate(grid)) {
-    return { variant: "RNDC_B", extraction: ManifestExtractionSchema.parse(parseRndcBTemplate(grid)) };
+    const { extraction, remittanceCount } = parseRndcBTemplate(grid);
+    return { variant: "RNDC_B", extraction: ManifestExtractionSchema.parse(extraction), remittanceCount };
   }
 
   const extraction = buildExtraction(input.text);
