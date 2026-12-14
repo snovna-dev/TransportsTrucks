@@ -147,9 +147,33 @@ export const FIELD_DEFINITIONS: FieldDefinition[] = GROUPS.flatMap(({ group, fie
 export const FIELD_GROUPS = GROUPS.map(({ group }) => group);
 
 const BY_PATH = new Map(FIELD_DEFINITIONS.map((field) => [field.path, field]));
+const REMITTANCE_FIELDS = FIELD_DEFINITIONS.filter((field) =>
+  /^(cargo|sender|recipient|cargoOwner)\./.test(field.path) || field.path === "manifest.policyOwnerName",
+);
+const REMITTANCE_BY_PATH = new Map(REMITTANCE_FIELDS.map((field) => [
+  field.path === "manifest.policyOwnerName" ? "policyOwnerName" : field.path,
+  field,
+]));
+
+function remittanceField(index: number, path: string, definition: FieldDefinition): FieldDefinition {
+  return { ...definition, path: `additionalRemittances.${index}.${path}`, group: `Remesa ${index + 2}` };
+}
+
+export function getFieldDefinitions(additionalRemittanceCount: number): FieldDefinition[] {
+  const definitions = [...FIELD_DEFINITIONS];
+  for (let index = 0; index < additionalRemittanceCount; index += 1) {
+    for (const [path, definition] of REMITTANCE_BY_PATH) {
+      definitions.push(remittanceField(index, path, definition));
+    }
+  }
+  return definitions;
+}
 
 export function getFieldDefinition(path: string): FieldDefinition | undefined {
-  return BY_PATH.get(path);
+  const extra = /^additionalRemittances\.(0|[1-9]\d*)\.(.+)$/.exec(path);
+  if (!extra) return BY_PATH.get(path);
+  const definition = REMITTANCE_BY_PATH.get(extra[2]!);
+  return definition ? remittanceField(Number(extra[1]), extra[2]!, definition) : undefined;
 }
 
 export function getFieldLabel(path: string): string {

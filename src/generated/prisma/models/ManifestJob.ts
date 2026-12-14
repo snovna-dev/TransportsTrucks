@@ -28,6 +28,8 @@ export type AggregateManifestJob = {
 
 export type ManifestJobAvgAggregateOutputType = {
   id: number | null
+  sourceJobId: number | null
+  firstPage: number | null
   fileSize: number | null
   overallConfidence: runtime.Decimal | null
   manifestId: number | null
@@ -36,6 +38,8 @@ export type ManifestJobAvgAggregateOutputType = {
 
 export type ManifestJobSumAggregateOutputType = {
   id: bigint | null
+  sourceJobId: bigint | null
+  firstPage: number | null
   fileSize: number | null
   overallConfidence: runtime.Decimal | null
   manifestId: bigint | null
@@ -46,6 +50,8 @@ export type ManifestJobMinAggregateOutputType = {
   id: bigint | null
   originalFileName: string | null
   fileHash: string | null
+  sourceJobId: bigint | null
+  firstPage: number | null
   driveFileId: string | null
   driveFileUrl: string | null
   storageProvider: string | null
@@ -69,6 +75,8 @@ export type ManifestJobMaxAggregateOutputType = {
   id: bigint | null
   originalFileName: string | null
   fileHash: string | null
+  sourceJobId: bigint | null
+  firstPage: number | null
   driveFileId: string | null
   driveFileUrl: string | null
   storageProvider: string | null
@@ -92,6 +100,8 @@ export type ManifestJobCountAggregateOutputType = {
   id: number
   originalFileName: number
   fileHash: number
+  sourceJobId: number
+  firstPage: number
   driveFileId: number
   driveFileUrl: number
   storageProvider: number
@@ -116,6 +126,8 @@ export type ManifestJobCountAggregateOutputType = {
 
 export type ManifestJobAvgAggregateInputType = {
   id?: true
+  sourceJobId?: true
+  firstPage?: true
   fileSize?: true
   overallConfidence?: true
   manifestId?: true
@@ -124,6 +136,8 @@ export type ManifestJobAvgAggregateInputType = {
 
 export type ManifestJobSumAggregateInputType = {
   id?: true
+  sourceJobId?: true
+  firstPage?: true
   fileSize?: true
   overallConfidence?: true
   manifestId?: true
@@ -134,6 +148,8 @@ export type ManifestJobMinAggregateInputType = {
   id?: true
   originalFileName?: true
   fileHash?: true
+  sourceJobId?: true
+  firstPage?: true
   driveFileId?: true
   driveFileUrl?: true
   storageProvider?: true
@@ -157,6 +173,8 @@ export type ManifestJobMaxAggregateInputType = {
   id?: true
   originalFileName?: true
   fileHash?: true
+  sourceJobId?: true
+  firstPage?: true
   driveFileId?: true
   driveFileUrl?: true
   storageProvider?: true
@@ -180,6 +198,8 @@ export type ManifestJobCountAggregateInputType = {
   id?: true
   originalFileName?: true
   fileHash?: true
+  sourceJobId?: true
+  firstPage?: true
   driveFileId?: true
   driveFileUrl?: true
   storageProvider?: true
@@ -291,6 +311,8 @@ export type ManifestJobGroupByOutputType = {
   id: bigint
   originalFileName: string
   fileHash: string
+  sourceJobId: bigint | null
+  firstPage: number | null
   driveFileId: string | null
   driveFileUrl: string | null
   storageProvider: string | null
@@ -338,6 +360,8 @@ export type ManifestJobWhereInput = {
   id?: Prisma.BigIntFilter<"ManifestJob"> | bigint | number
   originalFileName?: Prisma.StringFilter<"ManifestJob"> | string
   fileHash?: Prisma.StringFilter<"ManifestJob"> | string
+  sourceJobId?: Prisma.BigIntNullableFilter<"ManifestJob"> | bigint | number | null
+  firstPage?: Prisma.IntNullableFilter<"ManifestJob"> | number | null
   driveFileId?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   driveFileUrl?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   storageProvider?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
@@ -358,12 +382,16 @@ export type ManifestJobWhereInput = {
   reviewedAt?: Prisma.DateTimeNullableFilter<"ManifestJob"> | Date | string | null
   manifest?: Prisma.XOR<Prisma.ManifestNullableScalarRelationFilter, Prisma.ManifestWhereInput> | null
   corrections?: Prisma.ManifestFieldCorrectionListRelationFilter
+  sourceJob?: Prisma.XOR<Prisma.ManifestJobNullableScalarRelationFilter, Prisma.ManifestJobWhereInput> | null
+  documentJobs?: Prisma.ManifestJobListRelationFilter
 }
 
 export type ManifestJobOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   originalFileName?: Prisma.SortOrder
   fileHash?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrderInput | Prisma.SortOrder
+  firstPage?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   storageProvider?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -384,6 +412,8 @@ export type ManifestJobOrderByWithRelationInput = {
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   manifest?: Prisma.ManifestOrderByWithRelationInput
   corrections?: Prisma.ManifestFieldCorrectionOrderByRelationAggregateInput
+  sourceJob?: Prisma.ManifestJobOrderByWithRelationInput
+  documentJobs?: Prisma.ManifestJobOrderByRelationAggregateInput
 }
 
 export type ManifestJobWhereUniqueInput = Prisma.AtLeast<{
@@ -394,6 +424,8 @@ export type ManifestJobWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ManifestJobWhereInput[]
   NOT?: Prisma.ManifestJobWhereInput | Prisma.ManifestJobWhereInput[]
   originalFileName?: Prisma.StringFilter<"ManifestJob"> | string
+  sourceJobId?: Prisma.BigIntNullableFilter<"ManifestJob"> | bigint | number | null
+  firstPage?: Prisma.IntNullableFilter<"ManifestJob"> | number | null
   driveFileUrl?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   storageProvider?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   storageKey?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
@@ -413,12 +445,16 @@ export type ManifestJobWhereUniqueInput = Prisma.AtLeast<{
   reviewedAt?: Prisma.DateTimeNullableFilter<"ManifestJob"> | Date | string | null
   manifest?: Prisma.XOR<Prisma.ManifestNullableScalarRelationFilter, Prisma.ManifestWhereInput> | null
   corrections?: Prisma.ManifestFieldCorrectionListRelationFilter
+  sourceJob?: Prisma.XOR<Prisma.ManifestJobNullableScalarRelationFilter, Prisma.ManifestJobWhereInput> | null
+  documentJobs?: Prisma.ManifestJobListRelationFilter
 }, "id" | "fileHash" | "driveFileId">
 
 export type ManifestJobOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   originalFileName?: Prisma.SortOrder
   fileHash?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrderInput | Prisma.SortOrder
+  firstPage?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   storageProvider?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -451,6 +487,8 @@ export type ManifestJobScalarWhereWithAggregatesInput = {
   id?: Prisma.BigIntWithAggregatesFilter<"ManifestJob"> | bigint | number
   originalFileName?: Prisma.StringWithAggregatesFilter<"ManifestJob"> | string
   fileHash?: Prisma.StringWithAggregatesFilter<"ManifestJob"> | string
+  sourceJobId?: Prisma.BigIntNullableWithAggregatesFilter<"ManifestJob"> | bigint | number | null
+  firstPage?: Prisma.IntNullableWithAggregatesFilter<"ManifestJob"> | number | null
   driveFileId?: Prisma.StringNullableWithAggregatesFilter<"ManifestJob"> | string | null
   driveFileUrl?: Prisma.StringNullableWithAggregatesFilter<"ManifestJob"> | string | null
   storageProvider?: Prisma.StringNullableWithAggregatesFilter<"ManifestJob"> | string | null
@@ -475,6 +513,7 @@ export type ManifestJobCreateInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -494,12 +533,16 @@ export type ManifestJobCreateInput = {
   reviewedAt?: Date | string | null
   manifest?: Prisma.ManifestCreateNestedOneWithoutJobsInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutJobInput
+  sourceJob?: Prisma.ManifestJobCreateNestedOneWithoutDocumentJobsInput
+  documentJobs?: Prisma.ManifestJobCreateNestedManyWithoutSourceJobInput
 }
 
 export type ManifestJobUncheckedCreateInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -519,12 +562,14 @@ export type ManifestJobUncheckedCreateInput = {
   completedAt?: Date | string | null
   reviewedAt?: Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutJobInput
+  documentJobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutSourceJobInput
 }
 
 export type ManifestJobUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -544,12 +589,16 @@ export type ManifestJobUpdateInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   manifest?: Prisma.ManifestUpdateOneWithoutJobsNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutJobNestedInput
+  sourceJob?: Prisma.ManifestJobUpdateOneWithoutDocumentJobsNestedInput
+  documentJobs?: Prisma.ManifestJobUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -569,12 +618,15 @@ export type ManifestJobUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutJobNestedInput
+  documentJobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobCreateManyInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -599,6 +651,7 @@ export type ManifestJobUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -622,6 +675,8 @@ export type ManifestJobUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -652,10 +707,17 @@ export type ManifestJobOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ManifestJobNullableScalarRelationFilter = {
+  is?: Prisma.ManifestJobWhereInput | null
+  isNot?: Prisma.ManifestJobWhereInput | null
+}
+
 export type ManifestJobCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   originalFileName?: Prisma.SortOrder
   fileHash?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrder
+  firstPage?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
   driveFileUrl?: Prisma.SortOrder
   storageProvider?: Prisma.SortOrder
@@ -678,6 +740,8 @@ export type ManifestJobCountOrderByAggregateInput = {
 
 export type ManifestJobAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrder
+  firstPage?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   overallConfidence?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
@@ -688,6 +752,8 @@ export type ManifestJobMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   originalFileName?: Prisma.SortOrder
   fileHash?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrder
+  firstPage?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
   driveFileUrl?: Prisma.SortOrder
   storageProvider?: Prisma.SortOrder
@@ -711,6 +777,8 @@ export type ManifestJobMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   originalFileName?: Prisma.SortOrder
   fileHash?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrder
+  firstPage?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
   driveFileUrl?: Prisma.SortOrder
   storageProvider?: Prisma.SortOrder
@@ -732,6 +800,8 @@ export type ManifestJobMinOrderByAggregateInput = {
 
 export type ManifestJobSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  sourceJobId?: Prisma.SortOrder
+  firstPage?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   overallConfidence?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
@@ -785,6 +855,26 @@ export type ManifestJobUncheckedUpdateManyWithoutManifestNestedInput = {
   deleteMany?: Prisma.ManifestJobScalarWhereInput | Prisma.ManifestJobScalarWhereInput[]
 }
 
+export type ManifestJobCreateNestedOneWithoutDocumentJobsInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedCreateWithoutDocumentJobsInput>
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutDocumentJobsInput
+  connect?: Prisma.ManifestJobWhereUniqueInput
+}
+
+export type ManifestJobCreateNestedManyWithoutSourceJobInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput> | Prisma.ManifestJobCreateWithoutSourceJobInput[] | Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput[]
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput | Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput[]
+  createMany?: Prisma.ManifestJobCreateManySourceJobInputEnvelope
+  connect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+}
+
+export type ManifestJobUncheckedCreateNestedManyWithoutSourceJobInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput> | Prisma.ManifestJobCreateWithoutSourceJobInput[] | Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput[]
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput | Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput[]
+  createMany?: Prisma.ManifestJobCreateManySourceJobInputEnvelope
+  connect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -799,6 +889,44 @@ export type NullableBytesFieldUpdateOperationsInput = {
 
 export type EnumManifestJobStatusFieldUpdateOperationsInput = {
   set?: $Enums.ManifestJobStatus
+}
+
+export type ManifestJobUpdateOneWithoutDocumentJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedCreateWithoutDocumentJobsInput>
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutDocumentJobsInput
+  upsert?: Prisma.ManifestJobUpsertWithoutDocumentJobsInput
+  disconnect?: Prisma.ManifestJobWhereInput | boolean
+  delete?: Prisma.ManifestJobWhereInput | boolean
+  connect?: Prisma.ManifestJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ManifestJobUpdateToOneWithWhereWithoutDocumentJobsInput, Prisma.ManifestJobUpdateWithoutDocumentJobsInput>, Prisma.ManifestJobUncheckedUpdateWithoutDocumentJobsInput>
+}
+
+export type ManifestJobUpdateManyWithoutSourceJobNestedInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput> | Prisma.ManifestJobCreateWithoutSourceJobInput[] | Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput[]
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput | Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput[]
+  upsert?: Prisma.ManifestJobUpsertWithWhereUniqueWithoutSourceJobInput | Prisma.ManifestJobUpsertWithWhereUniqueWithoutSourceJobInput[]
+  createMany?: Prisma.ManifestJobCreateManySourceJobInputEnvelope
+  set?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  disconnect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  delete?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  connect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  update?: Prisma.ManifestJobUpdateWithWhereUniqueWithoutSourceJobInput | Prisma.ManifestJobUpdateWithWhereUniqueWithoutSourceJobInput[]
+  updateMany?: Prisma.ManifestJobUpdateManyWithWhereWithoutSourceJobInput | Prisma.ManifestJobUpdateManyWithWhereWithoutSourceJobInput[]
+  deleteMany?: Prisma.ManifestJobScalarWhereInput | Prisma.ManifestJobScalarWhereInput[]
+}
+
+export type ManifestJobUncheckedUpdateManyWithoutSourceJobNestedInput = {
+  create?: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput> | Prisma.ManifestJobCreateWithoutSourceJobInput[] | Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput[]
+  connectOrCreate?: Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput | Prisma.ManifestJobCreateOrConnectWithoutSourceJobInput[]
+  upsert?: Prisma.ManifestJobUpsertWithWhereUniqueWithoutSourceJobInput | Prisma.ManifestJobUpsertWithWhereUniqueWithoutSourceJobInput[]
+  createMany?: Prisma.ManifestJobCreateManySourceJobInputEnvelope
+  set?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  disconnect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  delete?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  connect?: Prisma.ManifestJobWhereUniqueInput | Prisma.ManifestJobWhereUniqueInput[]
+  update?: Prisma.ManifestJobUpdateWithWhereUniqueWithoutSourceJobInput | Prisma.ManifestJobUpdateWithWhereUniqueWithoutSourceJobInput[]
+  updateMany?: Prisma.ManifestJobUpdateManyWithWhereWithoutSourceJobInput | Prisma.ManifestJobUpdateManyWithWhereWithoutSourceJobInput[]
+  deleteMany?: Prisma.ManifestJobScalarWhereInput | Prisma.ManifestJobScalarWhereInput[]
 }
 
 export type ManifestJobCreateNestedOneWithoutCorrectionsInput = {
@@ -819,6 +947,7 @@ export type ManifestJobCreateWithoutManifestInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -837,12 +966,16 @@ export type ManifestJobCreateWithoutManifestInput = {
   completedAt?: Date | string | null
   reviewedAt?: Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutJobInput
+  sourceJob?: Prisma.ManifestJobCreateNestedOneWithoutDocumentJobsInput
+  documentJobs?: Prisma.ManifestJobCreateNestedManyWithoutSourceJobInput
 }
 
 export type ManifestJobUncheckedCreateWithoutManifestInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -861,6 +994,7 @@ export type ManifestJobUncheckedCreateWithoutManifestInput = {
   completedAt?: Date | string | null
   reviewedAt?: Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutJobInput
+  documentJobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutSourceJobInput
 }
 
 export type ManifestJobCreateOrConnectWithoutManifestInput = {
@@ -896,6 +1030,8 @@ export type ManifestJobScalarWhereInput = {
   id?: Prisma.BigIntFilter<"ManifestJob"> | bigint | number
   originalFileName?: Prisma.StringFilter<"ManifestJob"> | string
   fileHash?: Prisma.StringFilter<"ManifestJob"> | string
+  sourceJobId?: Prisma.BigIntNullableFilter<"ManifestJob"> | bigint | number | null
+  firstPage?: Prisma.IntNullableFilter<"ManifestJob"> | number | null
   driveFileId?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   driveFileUrl?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
   storageProvider?: Prisma.StringNullableFilter<"ManifestJob"> | string | null
@@ -916,10 +1052,11 @@ export type ManifestJobScalarWhereInput = {
   reviewedAt?: Prisma.DateTimeNullableFilter<"ManifestJob"> | Date | string | null
 }
 
-export type ManifestJobCreateWithoutCorrectionsInput = {
+export type ManifestJobCreateWithoutDocumentJobsInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -938,12 +1075,16 @@ export type ManifestJobCreateWithoutCorrectionsInput = {
   completedAt?: Date | string | null
   reviewedAt?: Date | string | null
   manifest?: Prisma.ManifestCreateNestedOneWithoutJobsInput
+  corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutJobInput
+  sourceJob?: Prisma.ManifestJobCreateNestedOneWithoutDocumentJobsInput
 }
 
-export type ManifestJobUncheckedCreateWithoutCorrectionsInput = {
+export type ManifestJobUncheckedCreateWithoutDocumentJobsInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -962,6 +1103,211 @@ export type ManifestJobUncheckedCreateWithoutCorrectionsInput = {
   startedAt?: Date | string | null
   completedAt?: Date | string | null
   reviewedAt?: Date | string | null
+  corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type ManifestJobCreateOrConnectWithoutDocumentJobsInput = {
+  where: Prisma.ManifestJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ManifestJobCreateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedCreateWithoutDocumentJobsInput>
+}
+
+export type ManifestJobCreateWithoutSourceJobInput = {
+  id?: bigint | number
+  originalFileName: string
+  fileHash: string
+  firstPage?: number | null
+  driveFileId?: string | null
+  driveFileUrl?: string | null
+  storageProvider?: string | null
+  storageKey?: string | null
+  fileSize?: number | null
+  pdfData?: runtime.Bytes | null
+  rawText?: string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ManifestJobStatus
+  attempts?: number
+  errorMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  manifest?: Prisma.ManifestCreateNestedOneWithoutJobsInput
+  corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutJobInput
+  documentJobs?: Prisma.ManifestJobCreateNestedManyWithoutSourceJobInput
+}
+
+export type ManifestJobUncheckedCreateWithoutSourceJobInput = {
+  id?: bigint | number
+  originalFileName: string
+  fileHash: string
+  firstPage?: number | null
+  driveFileId?: string | null
+  driveFileUrl?: string | null
+  storageProvider?: string | null
+  storageKey?: string | null
+  fileSize?: number | null
+  pdfData?: runtime.Bytes | null
+  rawText?: string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: bigint | number | null
+  status?: $Enums.ManifestJobStatus
+  attempts?: number
+  errorMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutJobInput
+  documentJobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutSourceJobInput
+}
+
+export type ManifestJobCreateOrConnectWithoutSourceJobInput = {
+  where: Prisma.ManifestJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput>
+}
+
+export type ManifestJobCreateManySourceJobInputEnvelope = {
+  data: Prisma.ManifestJobCreateManySourceJobInput | Prisma.ManifestJobCreateManySourceJobInput[]
+  skipDuplicates?: boolean
+}
+
+export type ManifestJobUpsertWithoutDocumentJobsInput = {
+  update: Prisma.XOR<Prisma.ManifestJobUpdateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedUpdateWithoutDocumentJobsInput>
+  create: Prisma.XOR<Prisma.ManifestJobCreateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedCreateWithoutDocumentJobsInput>
+  where?: Prisma.ManifestJobWhereInput
+}
+
+export type ManifestJobUpdateToOneWithWhereWithoutDocumentJobsInput = {
+  where?: Prisma.ManifestJobWhereInput
+  data: Prisma.XOR<Prisma.ManifestJobUpdateWithoutDocumentJobsInput, Prisma.ManifestJobUncheckedUpdateWithoutDocumentJobsInput>
+}
+
+export type ManifestJobUpdateWithoutDocumentJobsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pdfData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumManifestJobStatusFieldUpdateOperationsInput | $Enums.ManifestJobStatus
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  manifest?: Prisma.ManifestUpdateOneWithoutJobsNestedInput
+  corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutJobNestedInput
+  sourceJob?: Prisma.ManifestJobUpdateOneWithoutDocumentJobsNestedInput
+}
+
+export type ManifestJobUncheckedUpdateWithoutDocumentJobsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pdfData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  status?: Prisma.EnumManifestJobStatusFieldUpdateOperationsInput | $Enums.ManifestJobStatus
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type ManifestJobUpsertWithWhereUniqueWithoutSourceJobInput = {
+  where: Prisma.ManifestJobWhereUniqueInput
+  update: Prisma.XOR<Prisma.ManifestJobUpdateWithoutSourceJobInput, Prisma.ManifestJobUncheckedUpdateWithoutSourceJobInput>
+  create: Prisma.XOR<Prisma.ManifestJobCreateWithoutSourceJobInput, Prisma.ManifestJobUncheckedCreateWithoutSourceJobInput>
+}
+
+export type ManifestJobUpdateWithWhereUniqueWithoutSourceJobInput = {
+  where: Prisma.ManifestJobWhereUniqueInput
+  data: Prisma.XOR<Prisma.ManifestJobUpdateWithoutSourceJobInput, Prisma.ManifestJobUncheckedUpdateWithoutSourceJobInput>
+}
+
+export type ManifestJobUpdateManyWithWhereWithoutSourceJobInput = {
+  where: Prisma.ManifestJobScalarWhereInput
+  data: Prisma.XOR<Prisma.ManifestJobUpdateManyMutationInput, Prisma.ManifestJobUncheckedUpdateManyWithoutSourceJobInput>
+}
+
+export type ManifestJobCreateWithoutCorrectionsInput = {
+  id?: bigint | number
+  originalFileName: string
+  fileHash: string
+  firstPage?: number | null
+  driveFileId?: string | null
+  driveFileUrl?: string | null
+  storageProvider?: string | null
+  storageKey?: string | null
+  fileSize?: number | null
+  pdfData?: runtime.Bytes | null
+  rawText?: string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ManifestJobStatus
+  attempts?: number
+  errorMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  manifest?: Prisma.ManifestCreateNestedOneWithoutJobsInput
+  sourceJob?: Prisma.ManifestJobCreateNestedOneWithoutDocumentJobsInput
+  documentJobs?: Prisma.ManifestJobCreateNestedManyWithoutSourceJobInput
+}
+
+export type ManifestJobUncheckedCreateWithoutCorrectionsInput = {
+  id?: bigint | number
+  originalFileName: string
+  fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
+  driveFileId?: string | null
+  driveFileUrl?: string | null
+  storageProvider?: string | null
+  storageKey?: string | null
+  fileSize?: number | null
+  pdfData?: runtime.Bytes | null
+  rawText?: string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: bigint | number | null
+  status?: $Enums.ManifestJobStatus
+  attempts?: number
+  errorMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  documentJobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutSourceJobInput
 }
 
 export type ManifestJobCreateOrConnectWithoutCorrectionsInput = {
@@ -984,6 +1330,7 @@ export type ManifestJobUpdateWithoutCorrectionsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1002,12 +1349,16 @@ export type ManifestJobUpdateWithoutCorrectionsInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   manifest?: Prisma.ManifestUpdateOneWithoutJobsNestedInput
+  sourceJob?: Prisma.ManifestJobUpdateOneWithoutDocumentJobsNestedInput
+  documentJobs?: Prisma.ManifestJobUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobUncheckedUpdateWithoutCorrectionsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1026,12 +1377,15 @@ export type ManifestJobUncheckedUpdateWithoutCorrectionsInput = {
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  documentJobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobCreateManyManifestInput = {
   id?: bigint | number
   originalFileName: string
   fileHash: string
+  sourceJobId?: bigint | number | null
+  firstPage?: number | null
   driveFileId?: string | null
   driveFileUrl?: string | null
   storageProvider?: string | null
@@ -1055,6 +1409,7 @@ export type ManifestJobUpdateWithoutManifestInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1073,12 +1428,16 @@ export type ManifestJobUpdateWithoutManifestInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutJobNestedInput
+  sourceJob?: Prisma.ManifestJobUpdateOneWithoutDocumentJobsNestedInput
+  documentJobs?: Prisma.ManifestJobUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobUncheckedUpdateWithoutManifestInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1097,12 +1456,15 @@ export type ManifestJobUncheckedUpdateWithoutManifestInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutJobNestedInput
+  documentJobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutSourceJobNestedInput
 }
 
 export type ManifestJobUncheckedUpdateManyWithoutManifestInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
   fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceJobId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1122,6 +1484,110 @@ export type ManifestJobUncheckedUpdateManyWithoutManifestInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type ManifestJobCreateManySourceJobInput = {
+  id?: bigint | number
+  originalFileName: string
+  fileHash: string
+  firstPage?: number | null
+  driveFileId?: string | null
+  driveFileUrl?: string | null
+  storageProvider?: string | null
+  storageKey?: string | null
+  fileSize?: number | null
+  pdfData?: runtime.Bytes | null
+  rawText?: string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: bigint | number | null
+  status?: $Enums.ManifestJobStatus
+  attempts?: number
+  errorMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+}
+
+export type ManifestJobUpdateWithoutSourceJobInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pdfData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumManifestJobStatusFieldUpdateOperationsInput | $Enums.ManifestJobStatus
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  manifest?: Prisma.ManifestUpdateOneWithoutJobsNestedInput
+  corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutJobNestedInput
+  documentJobs?: Prisma.ManifestJobUpdateManyWithoutSourceJobNestedInput
+}
+
+export type ManifestJobUncheckedUpdateWithoutSourceJobInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pdfData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  status?: Prisma.EnumManifestJobStatusFieldUpdateOperationsInput | $Enums.ManifestJobStatus
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutJobNestedInput
+  documentJobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutSourceJobNestedInput
+}
+
+export type ManifestJobUncheckedUpdateManyWithoutSourceJobInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  originalFileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstPage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pdfData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  extractedJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallConfidence?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  manifestId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  status?: Prisma.EnumManifestJobStatusFieldUpdateOperationsInput | $Enums.ManifestJobStatus
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 
 /**
  * Count Type ManifestJobCountOutputType
@@ -1129,10 +1595,12 @@ export type ManifestJobUncheckedUpdateManyWithoutManifestInput = {
 
 export type ManifestJobCountOutputType = {
   corrections: number
+  documentJobs: number
 }
 
 export type ManifestJobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   corrections?: boolean | ManifestJobCountOutputTypeCountCorrectionsArgs
+  documentJobs?: boolean | ManifestJobCountOutputTypeCountDocumentJobsArgs
 }
 
 /**
@@ -1152,11 +1620,20 @@ export type ManifestJobCountOutputTypeCountCorrectionsArgs<ExtArgs extends runti
   where?: Prisma.ManifestFieldCorrectionWhereInput
 }
 
+/**
+ * ManifestJobCountOutputType without action
+ */
+export type ManifestJobCountOutputTypeCountDocumentJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ManifestJobWhereInput
+}
+
 
 export type ManifestJobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   originalFileName?: boolean
   fileHash?: boolean
+  sourceJobId?: boolean
+  firstPage?: boolean
   driveFileId?: boolean
   driveFileUrl?: boolean
   storageProvider?: boolean
@@ -1177,6 +1654,8 @@ export type ManifestJobSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   reviewedAt?: boolean
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
   corrections?: boolean | Prisma.ManifestJob$correctionsArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
+  documentJobs?: boolean | Prisma.ManifestJob$documentJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ManifestJobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["manifestJob"]>
 
@@ -1184,6 +1663,8 @@ export type ManifestJobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   originalFileName?: boolean
   fileHash?: boolean
+  sourceJobId?: boolean
+  firstPage?: boolean
   driveFileId?: boolean
   driveFileUrl?: boolean
   storageProvider?: boolean
@@ -1203,12 +1684,15 @@ export type ManifestJobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   completedAt?: boolean
   reviewedAt?: boolean
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
 }, ExtArgs["result"]["manifestJob"]>
 
 export type ManifestJobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   originalFileName?: boolean
   fileHash?: boolean
+  sourceJobId?: boolean
+  firstPage?: boolean
   driveFileId?: boolean
   driveFileUrl?: boolean
   storageProvider?: boolean
@@ -1228,12 +1712,15 @@ export type ManifestJobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   completedAt?: boolean
   reviewedAt?: boolean
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
 }, ExtArgs["result"]["manifestJob"]>
 
 export type ManifestJobSelectScalar = {
   id?: boolean
   originalFileName?: boolean
   fileHash?: boolean
+  sourceJobId?: boolean
+  firstPage?: boolean
   driveFileId?: boolean
   driveFileUrl?: boolean
   storageProvider?: boolean
@@ -1254,17 +1741,21 @@ export type ManifestJobSelectScalar = {
   reviewedAt?: boolean
 }
 
-export type ManifestJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "originalFileName" | "fileHash" | "driveFileId" | "driveFileUrl" | "storageProvider" | "storageKey" | "fileSize" | "pdfData" | "rawText" | "extractedJson" | "overallConfidence" | "manifestId" | "status" | "attempts" | "errorMessage" | "createdAt" | "updatedAt" | "startedAt" | "completedAt" | "reviewedAt", ExtArgs["result"]["manifestJob"]>
+export type ManifestJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "originalFileName" | "fileHash" | "sourceJobId" | "firstPage" | "driveFileId" | "driveFileUrl" | "storageProvider" | "storageKey" | "fileSize" | "pdfData" | "rawText" | "extractedJson" | "overallConfidence" | "manifestId" | "status" | "attempts" | "errorMessage" | "createdAt" | "updatedAt" | "startedAt" | "completedAt" | "reviewedAt", ExtArgs["result"]["manifestJob"]>
 export type ManifestJobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
   corrections?: boolean | Prisma.ManifestJob$correctionsArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
+  documentJobs?: boolean | Prisma.ManifestJob$documentJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ManifestJobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ManifestJobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
 }
 export type ManifestJobIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestJob$manifestArgs<ExtArgs>
+  sourceJob?: boolean | Prisma.ManifestJob$sourceJobArgs<ExtArgs>
 }
 
 export type $ManifestJobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1272,11 +1763,15 @@ export type $ManifestJobPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     manifest: Prisma.$ManifestPayload<ExtArgs> | null
     corrections: Prisma.$ManifestFieldCorrectionPayload<ExtArgs>[]
+    sourceJob: Prisma.$ManifestJobPayload<ExtArgs> | null
+    documentJobs: Prisma.$ManifestJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     originalFileName: string
     fileHash: string
+    sourceJobId: bigint | null
+    firstPage: number | null
     driveFileId: string | null
     driveFileUrl: string | null
     storageProvider: string | null
@@ -1691,6 +2186,8 @@ export interface Prisma__ManifestJobClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   manifest<T extends Prisma.ManifestJob$manifestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManifestJob$manifestArgs<ExtArgs>>): Prisma.Prisma__ManifestClient<runtime.Types.Result.GetResult<Prisma.$ManifestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   corrections<T extends Prisma.ManifestJob$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManifestJob$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestFieldCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sourceJob<T extends Prisma.ManifestJob$sourceJobArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManifestJob$sourceJobArgs<ExtArgs>>): Prisma.Prisma__ManifestJobClient<runtime.Types.Result.GetResult<Prisma.$ManifestJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  documentJobs<T extends Prisma.ManifestJob$documentJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManifestJob$documentJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1723,6 +2220,8 @@ export interface ManifestJobFieldRefs {
   readonly id: Prisma.FieldRef<"ManifestJob", 'BigInt'>
   readonly originalFileName: Prisma.FieldRef<"ManifestJob", 'String'>
   readonly fileHash: Prisma.FieldRef<"ManifestJob", 'String'>
+  readonly sourceJobId: Prisma.FieldRef<"ManifestJob", 'BigInt'>
+  readonly firstPage: Prisma.FieldRef<"ManifestJob", 'Int'>
   readonly driveFileId: Prisma.FieldRef<"ManifestJob", 'String'>
   readonly driveFileUrl: Prisma.FieldRef<"ManifestJob", 'String'>
   readonly storageProvider: Prisma.FieldRef<"ManifestJob", 'String'>
@@ -2182,6 +2681,49 @@ export type ManifestJob$correctionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ManifestFieldCorrectionScalarFieldEnum | Prisma.ManifestFieldCorrectionScalarFieldEnum[]
+}
+
+/**
+ * ManifestJob.sourceJob
+ */
+export type ManifestJob$sourceJobArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ManifestJob
+   */
+  select?: Prisma.ManifestJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ManifestJob
+   */
+  omit?: Prisma.ManifestJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ManifestJobInclude<ExtArgs> | null
+  where?: Prisma.ManifestJobWhereInput
+}
+
+/**
+ * ManifestJob.documentJobs
+ */
+export type ManifestJob$documentJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ManifestJob
+   */
+  select?: Prisma.ManifestJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ManifestJob
+   */
+  omit?: Prisma.ManifestJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ManifestJobInclude<ExtArgs> | null
+  where?: Prisma.ManifestJobWhereInput
+  orderBy?: Prisma.ManifestJobOrderByWithRelationInput | Prisma.ManifestJobOrderByWithRelationInput[]
+  cursor?: Prisma.ManifestJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ManifestJobScalarFieldEnum | Prisma.ManifestJobScalarFieldEnum[]
 }
 
 /**

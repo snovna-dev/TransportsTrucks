@@ -21,7 +21,7 @@ function normalize(text: string) {
   return normalizePdfText(text).replace(/\s+/g, " ");
 }
 
-/** `text`: texto de la página 1 del PDF. */
+/** `text`: texto de una página del PDF. */
 export function checkManifestDocument(text: string): ManifestCheck {
   const normalized = normalize(text);
   const paymentMarkers = PAYMENT_MARKERS.filter((marker) => normalized.includes(marker)).length;
@@ -38,6 +38,13 @@ export function checkManifestDocument(text: string): ManifestCheck {
     ok: false,
     reason: `El PDF no parece un manifiesto: no se encontraron los valores del viaje y los pagos. ${ONLY_MANIFESTS_MESSAGE}`,
   };
+}
+
+export function checkManifestPdf(pageTexts: string[]): ManifestCheck {
+  for (const text of pageTexts) {
+    if (checkManifestDocument(text).ok) return { ok: true };
+  }
+  return checkManifestDocument(pageTexts.find(Boolean) ?? "");
 }
 
 export class NotAManifestError extends Error {

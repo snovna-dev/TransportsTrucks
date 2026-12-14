@@ -63,7 +63,10 @@ const manifestSelect = {
   company: { select: { id: true, name: true, nit: true } },
   vehicle: { select: { plate: true } },
   driver: { select: { id: true, fullName: true } },
-  cargo: { select: { quantity: true, measurementUnit: true, transportedProduct: true } },
+  cargo: {
+    orderBy: { position: "asc" },
+    select: { quantity: true, measurementUnit: true, transportedProduct: true },
+  },
 } satisfies Prisma.ManifestSelect;
 
 export type DashboardManifest = Prisma.ManifestGetPayload<{ select: typeof manifestSelect }>;
@@ -177,8 +180,9 @@ export async function getDashboardData(filters: DashboardFilters) {
   let quantityKg = 0;
   for (const manifest of manifests) {
     addTo(totals, manifest);
-    const unit = manifest.cargo?.measurementUnit?.toUpperCase() ?? "";
-    if (unit.startsWith("K")) quantityKg += num(manifest.cargo?.quantity);
+    for (const cargo of manifest.cargo) {
+      if (cargo.measurementUnit?.toUpperCase().startsWith("K")) quantityKg += num(cargo.quantity);
+    }
   }
 
   const pending = Object.fromEntries(pendingJobs.map((row) => [row.status, row._count._all])) as Partial<

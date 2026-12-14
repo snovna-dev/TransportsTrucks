@@ -125,6 +125,9 @@ model PersonOrCompany {
   cargoOwnerManifests Manifest[] @relation("CargoOwner")
   senderManifests     Manifest[] @relation("Sender")
   recipientManifests  Manifest[] @relation("Recipient")
+  ownedCargo         Cargo[] @relation("CargoRowOwner")
+  sentCargo          Cargo[] @relation("CargoRowSender")
+  receivedCargo      Cargo[] @relation("CargoRowRecipient")
 
   @@map("persons_or_companies")
 }
@@ -185,7 +188,7 @@ model Manifest {
   sender                PersonOrCompany? @relation("Sender", fields: [senderId], references: [id])
   recipient             PersonOrCompany? @relation("Recipient", fields: [recipientId], references: [id])
 
-  cargo                 Cargo?
+  cargo                 Cargo[]
   processing            ManifestProcessing?
   jobs                  ManifestJob[]
   corrections           ManifestFieldCorrection[]
@@ -206,7 +209,8 @@ model Manifest {
 
 model Cargo {
   id                BigInt   @id @default(autoincrement())
-  manifestId        BigInt   @unique @map("manifest_id")
+  manifestId        BigInt   @map("manifest_id")
+  position          Int      @default(1)
   remittanceNumber  String   @map("remittance_number") @db.VarChar(50)
   measurementUnit   String?  @map("measurement_unit") @db.VarChar(50)
   quantity          Decimal? @db.Decimal(15, 3)
@@ -214,11 +218,19 @@ model Cargo {
   packaging         String?  @db.VarChar(100)
   productCode       String?  @map("product_code") @db.VarChar(100)
   transportedProduct String? @map("transported_product") @db.VarChar(300)
+  senderId          BigInt?  @map("sender_id")
+  recipientId       BigInt?  @map("recipient_id")
+  cargoOwnerId      BigInt?  @map("cargo_owner_id")
+  policyOwnerName   String?  @map("policy_owner_name") @db.VarChar(200)
   createdAt         DateTime @default(now()) @map("created_at") @db.Timestamp(6)
   updatedAt         DateTime? @map("updated_at") @db.Timestamp(6)
 
   manifest Manifest @relation(fields: [manifestId], references: [id])
+  sender PersonOrCompany? @relation("CargoRowSender", fields: [senderId], references: [id])
+  recipient PersonOrCompany? @relation("CargoRowRecipient", fields: [recipientId], references: [id])
+  cargoOwner PersonOrCompany? @relation("CargoRowOwner", fields: [cargoOwnerId], references: [id])
 
+  @@unique([manifestId, position])
   @@map("cargo")
 }
 
@@ -247,6 +259,9 @@ model ManifestJob {
   id               BigInt            @id @default(autoincrement())
   originalFileName String            @map("original_file_name") @db.VarChar(255)
   fileHash         String            @unique @map("file_hash") @db.VarChar(128)
+  // El primer manifiesto y el PDF se asocian al job raíz. Los demás usan el mismo PDF.
+  sourceJobId      BigInt?           @map("source_job_id")
+  firstPage        Int?              @map("first_page")
 
   driveFileId      String?           @unique @map("drive_file_id") @db.VarChar(255)
   driveFileUrl     String?           @map("drive_file_url") @db.VarChar(500)
@@ -276,10 +291,13 @@ model ManifestJob {
 
   manifest    Manifest? @relation(fields: [manifestId], references: [id], onDelete: SetNull)
   corrections ManifestFieldCorrection[]
+  sourceJob   ManifestJob? @relation("ManifestJobSource", fields: [sourceJobId], references: [id], onDelete: Restrict)
+  documentJobs ManifestJob[] @relation("ManifestJobSource")
 
   @@index([status])
   @@index([createdAt])
   @@index([manifestId])
+  @@index([sourceJobId])
   @@map("manifest_jobs")
 }
 

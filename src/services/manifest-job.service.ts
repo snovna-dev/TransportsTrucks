@@ -165,6 +165,8 @@ export async function markManifestJobError(
 export const manifestJobPublicSelect = {
   id: true,
   originalFileName: true,
+  sourceJobId: true,
+  firstPage: true,
   fileHash: true,
   fileSize: true,
   storageProvider: true,
@@ -182,6 +184,38 @@ export const manifestJobPublicSelect = {
   completedAt: true,
   reviewedAt: true,
 } as const;
+
+const pdfSourceSelect = {
+  id: true,
+  originalFileName: true,
+  fileHash: true,
+  fileSize: true,
+  storageProvider: true,
+  storageKey: true,
+  driveFileId: true,
+} as const;
+
+export async function getManifestJobPdfSource(jobId: bigint) {
+  const job = await prisma.manifestJob.findUnique({
+    where: { id: jobId },
+    select: { ...pdfSourceSelect, sourceJob: { select: pdfSourceSelect } },
+  });
+  return job?.sourceJob ?? job;
+}
+
+export async function listPdfManifestJobs(sourceJobId: bigint) {
+  return prisma.manifestJob.findMany({
+    where: { OR: [{ id: sourceJobId }, { sourceJobId }] },
+    orderBy: [{ firstPage: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      firstPage: true,
+      status: true,
+      manifestId: true,
+      manifest: { select: { manifestNumber: true } },
+    },
+  });
+}
 
 export async function listManifestJobs(input: {
   statuses?: ManifestJobStatus[];

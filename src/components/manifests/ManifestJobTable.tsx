@@ -6,6 +6,7 @@ import { ReprocessButton } from "./ReprocessButton";
 export interface ManifestJobRow {
   id: bigint;
   originalFileName: string;
+  firstPage: number | null;
   status: string;
   overallConfidence: { toString(): string } | null;
   attempts: number;
@@ -39,9 +40,10 @@ export function ManifestJobTable({ rows, emptyText }: { rows: ManifestJobRow[]; 
           {rows.map((row) => (
             <tr key={row.id.toString()} className="align-top hover:bg-slate-50">
               <td className="px-3 py-2">
-                <a href={`/api/manifest-jobs/${row.id}/pdf`} target="_blank" className="text-blue-700 hover:underline">
+                <a href={`/api/manifest-jobs/${row.id}/pdf${row.firstPage ? `#page=${row.firstPage}` : ""}`} target="_blank" className="text-blue-700 hover:underline">
                   {row.originalFileName}
                 </a>
+                {row.firstPage && <span className="text-xs text-slate-500"> · página {row.firstPage}</span>}
                 {row.errorMessage && <div className="mt-1 max-w-md text-xs text-red-700">{row.errorMessage}</div>}
               </td>
               <td className="px-3 py-2 whitespace-nowrap">{formatDateTime(row.createdAt)}</td>

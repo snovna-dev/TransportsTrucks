@@ -99,12 +99,6 @@ function buildPageLayout(items: PdfLayoutTextItem[]): string {
     .join("\n");
 }
 
-function buildDocumentLayout(itemsByPage: PdfLayoutTextItem[][]): string {
-  return normalizeExtractedText(
-    itemsByPage.map((pageItems) => buildPageLayout(pageItems)).join("\n\n"),
-  );
-}
-
 /**
  * Extracts text from a digital PDF and reconstructs the page using the X/Y
  * coordinates returned by PDF.js. The resulting `text` keeps column gaps so
@@ -120,15 +114,12 @@ export async function extractPdfText(
   try {
     const data = new Uint8Array(input);
     const result = await extractTextItems(data);
-    // Los parsers se validaron con la página 1, así que `text` sigue siendo
-    // solo esa página. Las demás páginas se exponen en `pageTexts`/`fullText`
-    // para completar campos que en algunas variantes aparecen después
-    // (por ejemplo, la autorización en la página 2 del formato Pacar).
+    // Conserva el acceso a la página 1 y reconstruye una sola vez cada página.
     const pageTexts = result.items.map((pageItems) =>
       normalizeExtractedText(buildPageLayout(pageItems)),
     );
-    const layoutText = buildDocumentLayout(result.items.slice(0, 1));
-    const fullText = buildDocumentLayout(result.items);
+    const layoutText = pageTexts[0] ?? "";
+    const fullText = normalizeExtractedText(pageTexts.join("\n\n"));
 
     if (!layoutText && !fullText) {
       throw new PdfExtractionError(

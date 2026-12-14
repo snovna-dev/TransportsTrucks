@@ -1,6 +1,6 @@
 import { errorResponse, parseId, type IdRouteContext } from "../../../../../lib/api";
-import { prisma } from "../../../../../lib/prisma";
 import { readPdf } from "../../../../../lib/storage";
+import { getManifestJobPdfSource } from "../../../../../services/manifest-job.service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,10 +10,7 @@ export async function GET(_request: Request, context: IdRouteContext) {
   const id = parseId((await context.params).id);
   if (!id) return errorResponse("Id inválido.", 400);
 
-  const job = await prisma.manifestJob.findUnique({
-    where: { id },
-    select: { id: true, originalFileName: true, storageProvider: true, storageKey: true, driveFileId: true },
-  });
+  const job = await getManifestJobPdfSource(id);
   if (!job) return errorResponse("El job no existe.", 404);
 
   try {

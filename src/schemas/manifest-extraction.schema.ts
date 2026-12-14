@@ -111,6 +111,14 @@ export const CargoExtractionSchema = z.object({
   transportedProduct: stringFieldSchema,
 });
 
+const RemittanceExtractionSchema = z.object({
+  cargo: CargoExtractionSchema,
+  cargoOwner: PersonOrCompanyExtractionSchema,
+  sender: PersonOrCompanyExtractionSchema,
+  recipient: PersonOrCompanyExtractionSchema,
+  policyOwnerName: stringFieldSchema,
+});
+
 export const ManifestExtractionSchema = z.object({
   company: CompanyExtractionSchema,
   manifest: ManifestExtractionDataSchema,
@@ -122,6 +130,7 @@ export const ManifestExtractionSchema = z.object({
   sender: PersonOrCompanyExtractionSchema,
   recipient: PersonOrCompanyExtractionSchema,
   cargo: CargoExtractionSchema,
+  additionalRemittances: z.array(RemittanceExtractionSchema).optional(),
 });
 
 export type ManifestExtraction = z.infer<typeof ManifestExtractionSchema>;

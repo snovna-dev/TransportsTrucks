@@ -1412,6 +1412,7 @@ export type ManifestScalarFieldEnum = (typeof ManifestScalarFieldEnum)[keyof typ
 export const CargoScalarFieldEnum = {
   id: 'id',
   manifestId: 'manifestId',
+  position: 'position',
   remittanceNumber: 'remittanceNumber',
   measurementUnit: 'measurementUnit',
   quantity: 'quantity',
@@ -1419,6 +1420,10 @@ export const CargoScalarFieldEnum = {
   packaging: 'packaging',
   productCode: 'productCode',
   transportedProduct: 'transportedProduct',
+  senderId: 'senderId',
+  recipientId: 'recipientId',
+  cargoOwnerId: 'cargoOwnerId',
+  policyOwnerName: 'policyOwnerName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1449,6 +1454,8 @@ export const ManifestJobScalarFieldEnum = {
   id: 'id',
   originalFileName: 'originalFileName',
   fileHash: 'fileHash',
+  sourceJobId: 'sourceJobId',
+  firstPage: 'firstPage',
   driveFileId: 'driveFileId',
   driveFileUrl: 'driveFileUrl',
   storageProvider: 'storageProvider',
@@ -1605,6 +1612,20 @@ export type ListEnumManifestStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'ExtractionReviewStatus'
  */
 export type EnumExtractionReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExtractionReviewStatus'>
@@ -1629,20 +1650,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 

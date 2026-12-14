@@ -243,6 +243,9 @@ export type PersonOrCompanyWhereInput = {
   cargoOwnerManifests?: Prisma.ManifestListRelationFilter
   senderManifests?: Prisma.ManifestListRelationFilter
   recipientManifests?: Prisma.ManifestListRelationFilter
+  ownedCargo?: Prisma.CargoListRelationFilter
+  sentCargo?: Prisma.CargoListRelationFilter
+  receivedCargo?: Prisma.CargoListRelationFilter
 }
 
 export type PersonOrCompanyOrderByWithRelationInput = {
@@ -257,6 +260,9 @@ export type PersonOrCompanyOrderByWithRelationInput = {
   cargoOwnerManifests?: Prisma.ManifestOrderByRelationAggregateInput
   senderManifests?: Prisma.ManifestOrderByRelationAggregateInput
   recipientManifests?: Prisma.ManifestOrderByRelationAggregateInput
+  ownedCargo?: Prisma.CargoOrderByRelationAggregateInput
+  sentCargo?: Prisma.CargoOrderByRelationAggregateInput
+  receivedCargo?: Prisma.CargoOrderByRelationAggregateInput
 }
 
 export type PersonOrCompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +280,9 @@ export type PersonOrCompanyWhereUniqueInput = Prisma.AtLeast<{
   cargoOwnerManifests?: Prisma.ManifestListRelationFilter
   senderManifests?: Prisma.ManifestListRelationFilter
   recipientManifests?: Prisma.ManifestListRelationFilter
+  ownedCargo?: Prisma.CargoListRelationFilter
+  sentCargo?: Prisma.CargoListRelationFilter
+  receivedCargo?: Prisma.CargoListRelationFilter
 }, "id" | "identificationNumber">
 
 export type PersonOrCompanyOrderByWithAggregationInput = {
@@ -318,6 +327,9 @@ export type PersonOrCompanyCreateInput = {
   cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
   senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
   recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyUncheckedCreateInput = {
@@ -332,6 +344,9 @@ export type PersonOrCompanyUncheckedCreateInput = {
   cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
   senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
   recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyUpdateInput = {
@@ -346,6 +361,9 @@ export type PersonOrCompanyUpdateInput = {
   cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
   senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
   recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUncheckedUpdateInput = {
@@ -360,6 +378,9 @@ export type PersonOrCompanyUncheckedUpdateInput = {
   cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
   senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
   recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyCreateManyInput = {
@@ -489,6 +510,54 @@ export type PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonOrCompanyUpdateToOneWithWhereWithoutRecipientManifestsInput, Prisma.PersonOrCompanyUpdateWithoutRecipientManifestsInput>, Prisma.PersonOrCompanyUncheckedUpdateWithoutRecipientManifestsInput>
 }
 
+export type PersonOrCompanyCreateNestedOneWithoutSentCargoInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutSentCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutSentCargoInput
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+}
+
+export type PersonOrCompanyCreateNestedOneWithoutReceivedCargoInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutReceivedCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutReceivedCargoInput
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+}
+
+export type PersonOrCompanyCreateNestedOneWithoutOwnedCargoInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutOwnedCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutOwnedCargoInput
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+}
+
+export type PersonOrCompanyUpdateOneWithoutSentCargoNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutSentCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutSentCargoInput
+  upsert?: Prisma.PersonOrCompanyUpsertWithoutSentCargoInput
+  disconnect?: Prisma.PersonOrCompanyWhereInput | boolean
+  delete?: Prisma.PersonOrCompanyWhereInput | boolean
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonOrCompanyUpdateToOneWithWhereWithoutSentCargoInput, Prisma.PersonOrCompanyUpdateWithoutSentCargoInput>, Prisma.PersonOrCompanyUncheckedUpdateWithoutSentCargoInput>
+}
+
+export type PersonOrCompanyUpdateOneWithoutReceivedCargoNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutReceivedCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutReceivedCargoInput
+  upsert?: Prisma.PersonOrCompanyUpsertWithoutReceivedCargoInput
+  disconnect?: Prisma.PersonOrCompanyWhereInput | boolean
+  delete?: Prisma.PersonOrCompanyWhereInput | boolean
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonOrCompanyUpdateToOneWithWhereWithoutReceivedCargoInput, Prisma.PersonOrCompanyUpdateWithoutReceivedCargoInput>, Prisma.PersonOrCompanyUncheckedUpdateWithoutReceivedCargoInput>
+}
+
+export type PersonOrCompanyUpdateOneWithoutOwnedCargoNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutOwnedCargoInput>
+  connectOrCreate?: Prisma.PersonOrCompanyCreateOrConnectWithoutOwnedCargoInput
+  upsert?: Prisma.PersonOrCompanyUpsertWithoutOwnedCargoInput
+  disconnect?: Prisma.PersonOrCompanyWhereInput | boolean
+  delete?: Prisma.PersonOrCompanyWhereInput | boolean
+  connect?: Prisma.PersonOrCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonOrCompanyUpdateToOneWithWhereWithoutOwnedCargoInput, Prisma.PersonOrCompanyUpdateWithoutOwnedCargoInput>, Prisma.PersonOrCompanyUncheckedUpdateWithoutOwnedCargoInput>
+}
+
 export type PersonOrCompanyCreateWithoutCargoOwnerManifestsInput = {
   id?: bigint | number
   identificationNumber?: string | null
@@ -500,6 +569,9 @@ export type PersonOrCompanyCreateWithoutCargoOwnerManifestsInput = {
   updatedAt?: Date | string | null
   senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
   recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyUncheckedCreateWithoutCargoOwnerManifestsInput = {
@@ -513,6 +585,9 @@ export type PersonOrCompanyUncheckedCreateWithoutCargoOwnerManifestsInput = {
   updatedAt?: Date | string | null
   senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
   recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyCreateOrConnectWithoutCargoOwnerManifestsInput = {
@@ -531,6 +606,9 @@ export type PersonOrCompanyCreateWithoutSenderManifestsInput = {
   updatedAt?: Date | string | null
   cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
   recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyUncheckedCreateWithoutSenderManifestsInput = {
@@ -544,6 +622,9 @@ export type PersonOrCompanyUncheckedCreateWithoutSenderManifestsInput = {
   updatedAt?: Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
   recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyCreateOrConnectWithoutSenderManifestsInput = {
@@ -562,6 +643,9 @@ export type PersonOrCompanyCreateWithoutRecipientManifestsInput = {
   updatedAt?: Date | string | null
   cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
   senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyUncheckedCreateWithoutRecipientManifestsInput = {
@@ -575,6 +659,9 @@ export type PersonOrCompanyUncheckedCreateWithoutRecipientManifestsInput = {
   updatedAt?: Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
   senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
 }
 
 export type PersonOrCompanyCreateOrConnectWithoutRecipientManifestsInput = {
@@ -604,6 +691,9 @@ export type PersonOrCompanyUpdateWithoutCargoOwnerManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
   recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUncheckedUpdateWithoutCargoOwnerManifestsInput = {
@@ -617,6 +707,9 @@ export type PersonOrCompanyUncheckedUpdateWithoutCargoOwnerManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
   recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUpsertWithoutSenderManifestsInput = {
@@ -641,6 +734,9 @@ export type PersonOrCompanyUpdateWithoutSenderManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
   recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUncheckedUpdateWithoutSenderManifestsInput = {
@@ -654,6 +750,9 @@ export type PersonOrCompanyUncheckedUpdateWithoutSenderManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
   recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUpsertWithoutRecipientManifestsInput = {
@@ -678,6 +777,9 @@ export type PersonOrCompanyUpdateWithoutRecipientManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
   senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
 }
 
 export type PersonOrCompanyUncheckedUpdateWithoutRecipientManifestsInput = {
@@ -691,6 +793,249 @@ export type PersonOrCompanyUncheckedUpdateWithoutRecipientManifestsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
   senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
+}
+
+export type PersonOrCompanyCreateWithoutSentCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
+}
+
+export type PersonOrCompanyUncheckedCreateWithoutSentCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
+}
+
+export type PersonOrCompanyCreateOrConnectWithoutSentCargoInput = {
+  where: Prisma.PersonOrCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutSentCargoInput>
+}
+
+export type PersonOrCompanyCreateWithoutReceivedCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+}
+
+export type PersonOrCompanyUncheckedCreateWithoutReceivedCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  ownedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutCargoOwnerInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type PersonOrCompanyCreateOrConnectWithoutReceivedCargoInput = {
+  where: Prisma.PersonOrCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutReceivedCargoInput>
+}
+
+export type PersonOrCompanyCreateWithoutOwnedCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestCreateNestedManyWithoutRecipientInput
+  sentCargo?: Prisma.CargoCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoCreateNestedManyWithoutRecipientInput
+}
+
+export type PersonOrCompanyUncheckedCreateWithoutOwnedCargoInput = {
+  id?: bigint | number
+  identificationNumber?: string | null
+  name: string
+  address?: string | null
+  phone?: string | null
+  city?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutCargoOwnerInput
+  senderManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutSenderInput
+  recipientManifests?: Prisma.ManifestUncheckedCreateNestedManyWithoutRecipientInput
+  sentCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutSenderInput
+  receivedCargo?: Prisma.CargoUncheckedCreateNestedManyWithoutRecipientInput
+}
+
+export type PersonOrCompanyCreateOrConnectWithoutOwnedCargoInput = {
+  where: Prisma.PersonOrCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutOwnedCargoInput>
+}
+
+export type PersonOrCompanyUpsertWithoutSentCargoInput = {
+  update: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutSentCargoInput>
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutSentCargoInput>
+  where?: Prisma.PersonOrCompanyWhereInput
+}
+
+export type PersonOrCompanyUpdateToOneWithWhereWithoutSentCargoInput = {
+  where?: Prisma.PersonOrCompanyWhereInput
+  data: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutSentCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutSentCargoInput>
+}
+
+export type PersonOrCompanyUpdateWithoutSentCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
+}
+
+export type PersonOrCompanyUncheckedUpdateWithoutSentCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
+}
+
+export type PersonOrCompanyUpsertWithoutReceivedCargoInput = {
+  update: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutReceivedCargoInput>
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutReceivedCargoInput>
+  where?: Prisma.PersonOrCompanyWhereInput
+}
+
+export type PersonOrCompanyUpdateToOneWithWhereWithoutReceivedCargoInput = {
+  where?: Prisma.PersonOrCompanyWhereInput
+  data: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutReceivedCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutReceivedCargoInput>
+}
+
+export type PersonOrCompanyUpdateWithoutReceivedCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+}
+
+export type PersonOrCompanyUncheckedUpdateWithoutReceivedCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedCargo?: Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type PersonOrCompanyUpsertWithoutOwnedCargoInput = {
+  update: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutOwnedCargoInput>
+  create: Prisma.XOR<Prisma.PersonOrCompanyCreateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedCreateWithoutOwnedCargoInput>
+  where?: Prisma.PersonOrCompanyWhereInput
+}
+
+export type PersonOrCompanyUpdateToOneWithWhereWithoutOwnedCargoInput = {
+  where?: Prisma.PersonOrCompanyWhereInput
+  data: Prisma.XOR<Prisma.PersonOrCompanyUpdateWithoutOwnedCargoInput, Prisma.PersonOrCompanyUncheckedUpdateWithoutOwnedCargoInput>
+}
+
+export type PersonOrCompanyUpdateWithoutOwnedCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUpdateManyWithoutRecipientNestedInput
+  sentCargo?: Prisma.CargoUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUpdateManyWithoutRecipientNestedInput
+}
+
+export type PersonOrCompanyUncheckedUpdateWithoutOwnedCargoInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  identificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cargoOwnerManifests?: Prisma.ManifestUncheckedUpdateManyWithoutCargoOwnerNestedInput
+  senderManifests?: Prisma.ManifestUncheckedUpdateManyWithoutSenderNestedInput
+  recipientManifests?: Prisma.ManifestUncheckedUpdateManyWithoutRecipientNestedInput
+  sentCargo?: Prisma.CargoUncheckedUpdateManyWithoutSenderNestedInput
+  receivedCargo?: Prisma.CargoUncheckedUpdateManyWithoutRecipientNestedInput
 }
 
 
@@ -702,12 +1047,18 @@ export type PersonOrCompanyCountOutputType = {
   cargoOwnerManifests: number
   senderManifests: number
   recipientManifests: number
+  ownedCargo: number
+  sentCargo: number
+  receivedCargo: number
 }
 
 export type PersonOrCompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cargoOwnerManifests?: boolean | PersonOrCompanyCountOutputTypeCountCargoOwnerManifestsArgs
   senderManifests?: boolean | PersonOrCompanyCountOutputTypeCountSenderManifestsArgs
   recipientManifests?: boolean | PersonOrCompanyCountOutputTypeCountRecipientManifestsArgs
+  ownedCargo?: boolean | PersonOrCompanyCountOutputTypeCountOwnedCargoArgs
+  sentCargo?: boolean | PersonOrCompanyCountOutputTypeCountSentCargoArgs
+  receivedCargo?: boolean | PersonOrCompanyCountOutputTypeCountReceivedCargoArgs
 }
 
 /**
@@ -741,6 +1092,27 @@ export type PersonOrCompanyCountOutputTypeCountRecipientManifestsArgs<ExtArgs ex
   where?: Prisma.ManifestWhereInput
 }
 
+/**
+ * PersonOrCompanyCountOutputType without action
+ */
+export type PersonOrCompanyCountOutputTypeCountOwnedCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CargoWhereInput
+}
+
+/**
+ * PersonOrCompanyCountOutputType without action
+ */
+export type PersonOrCompanyCountOutputTypeCountSentCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CargoWhereInput
+}
+
+/**
+ * PersonOrCompanyCountOutputType without action
+ */
+export type PersonOrCompanyCountOutputTypeCountReceivedCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CargoWhereInput
+}
+
 
 export type PersonOrCompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -754,6 +1126,9 @@ export type PersonOrCompanySelect<ExtArgs extends runtime.Types.Extensions.Inter
   cargoOwnerManifests?: boolean | Prisma.PersonOrCompany$cargoOwnerManifestsArgs<ExtArgs>
   senderManifests?: boolean | Prisma.PersonOrCompany$senderManifestsArgs<ExtArgs>
   recipientManifests?: boolean | Prisma.PersonOrCompany$recipientManifestsArgs<ExtArgs>
+  ownedCargo?: boolean | Prisma.PersonOrCompany$ownedCargoArgs<ExtArgs>
+  sentCargo?: boolean | Prisma.PersonOrCompany$sentCargoArgs<ExtArgs>
+  receivedCargo?: boolean | Prisma.PersonOrCompany$receivedCargoArgs<ExtArgs>
   _count?: boolean | Prisma.PersonOrCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["personOrCompany"]>
 
@@ -795,6 +1170,9 @@ export type PersonOrCompanyInclude<ExtArgs extends runtime.Types.Extensions.Inte
   cargoOwnerManifests?: boolean | Prisma.PersonOrCompany$cargoOwnerManifestsArgs<ExtArgs>
   senderManifests?: boolean | Prisma.PersonOrCompany$senderManifestsArgs<ExtArgs>
   recipientManifests?: boolean | Prisma.PersonOrCompany$recipientManifestsArgs<ExtArgs>
+  ownedCargo?: boolean | Prisma.PersonOrCompany$ownedCargoArgs<ExtArgs>
+  sentCargo?: boolean | Prisma.PersonOrCompany$sentCargoArgs<ExtArgs>
+  receivedCargo?: boolean | Prisma.PersonOrCompany$receivedCargoArgs<ExtArgs>
   _count?: boolean | Prisma.PersonOrCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PersonOrCompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -806,6 +1184,9 @@ export type $PersonOrCompanyPayload<ExtArgs extends runtime.Types.Extensions.Int
     cargoOwnerManifests: Prisma.$ManifestPayload<ExtArgs>[]
     senderManifests: Prisma.$ManifestPayload<ExtArgs>[]
     recipientManifests: Prisma.$ManifestPayload<ExtArgs>[]
+    ownedCargo: Prisma.$CargoPayload<ExtArgs>[]
+    sentCargo: Prisma.$CargoPayload<ExtArgs>[]
+    receivedCargo: Prisma.$CargoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -1213,6 +1594,9 @@ export interface Prisma__PersonOrCompanyClient<T, Null = never, ExtArgs extends 
   cargoOwnerManifests<T extends Prisma.PersonOrCompany$cargoOwnerManifestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$cargoOwnerManifestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   senderManifests<T extends Prisma.PersonOrCompany$senderManifestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$senderManifestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recipientManifests<T extends Prisma.PersonOrCompany$recipientManifestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$recipientManifestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedCargo<T extends Prisma.PersonOrCompany$ownedCargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$ownedCargoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentCargo<T extends Prisma.PersonOrCompany$sentCargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$sentCargoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedCargo<T extends Prisma.PersonOrCompany$receivedCargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonOrCompany$receivedCargoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1712,6 +2096,78 @@ export type PersonOrCompany$recipientManifestsArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.ManifestScalarFieldEnum | Prisma.ManifestScalarFieldEnum[]
+}
+
+/**
+ * PersonOrCompany.ownedCargo
+ */
+export type PersonOrCompany$ownedCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Cargo
+   */
+  select?: Prisma.CargoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Cargo
+   */
+  omit?: Prisma.CargoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CargoInclude<ExtArgs> | null
+  where?: Prisma.CargoWhereInput
+  orderBy?: Prisma.CargoOrderByWithRelationInput | Prisma.CargoOrderByWithRelationInput[]
+  cursor?: Prisma.CargoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CargoScalarFieldEnum | Prisma.CargoScalarFieldEnum[]
+}
+
+/**
+ * PersonOrCompany.sentCargo
+ */
+export type PersonOrCompany$sentCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Cargo
+   */
+  select?: Prisma.CargoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Cargo
+   */
+  omit?: Prisma.CargoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CargoInclude<ExtArgs> | null
+  where?: Prisma.CargoWhereInput
+  orderBy?: Prisma.CargoOrderByWithRelationInput | Prisma.CargoOrderByWithRelationInput[]
+  cursor?: Prisma.CargoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CargoScalarFieldEnum | Prisma.CargoScalarFieldEnum[]
+}
+
+/**
+ * PersonOrCompany.receivedCargo
+ */
+export type PersonOrCompany$receivedCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Cargo
+   */
+  select?: Prisma.CargoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Cargo
+   */
+  omit?: Prisma.CargoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CargoInclude<ExtArgs> | null
+  where?: Prisma.CargoWhereInput
+  orderBy?: Prisma.CargoOrderByWithRelationInput | Prisma.CargoOrderByWithRelationInput[]
+  cursor?: Prisma.CargoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CargoScalarFieldEnum | Prisma.CargoScalarFieldEnum[]
 }
 
 /**

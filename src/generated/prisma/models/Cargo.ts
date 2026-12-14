@@ -29,18 +29,27 @@ export type AggregateCargo = {
 export type CargoAvgAggregateOutputType = {
   id: number | null
   manifestId: number | null
+  position: number | null
   quantity: runtime.Decimal | null
+  senderId: number | null
+  recipientId: number | null
+  cargoOwnerId: number | null
 }
 
 export type CargoSumAggregateOutputType = {
   id: bigint | null
   manifestId: bigint | null
+  position: number | null
   quantity: runtime.Decimal | null
+  senderId: bigint | null
+  recipientId: bigint | null
+  cargoOwnerId: bigint | null
 }
 
 export type CargoMinAggregateOutputType = {
   id: bigint | null
   manifestId: bigint | null
+  position: number | null
   remittanceNumber: string | null
   measurementUnit: string | null
   quantity: runtime.Decimal | null
@@ -48,6 +57,10 @@ export type CargoMinAggregateOutputType = {
   packaging: string | null
   productCode: string | null
   transportedProduct: string | null
+  senderId: bigint | null
+  recipientId: bigint | null
+  cargoOwnerId: bigint | null
+  policyOwnerName: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -55,6 +68,7 @@ export type CargoMinAggregateOutputType = {
 export type CargoMaxAggregateOutputType = {
   id: bigint | null
   manifestId: bigint | null
+  position: number | null
   remittanceNumber: string | null
   measurementUnit: string | null
   quantity: runtime.Decimal | null
@@ -62,6 +76,10 @@ export type CargoMaxAggregateOutputType = {
   packaging: string | null
   productCode: string | null
   transportedProduct: string | null
+  senderId: bigint | null
+  recipientId: bigint | null
+  cargoOwnerId: bigint | null
+  policyOwnerName: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -69,6 +87,7 @@ export type CargoMaxAggregateOutputType = {
 export type CargoCountAggregateOutputType = {
   id: number
   manifestId: number
+  position: number
   remittanceNumber: number
   measurementUnit: number
   quantity: number
@@ -76,6 +95,10 @@ export type CargoCountAggregateOutputType = {
   packaging: number
   productCode: number
   transportedProduct: number
+  senderId: number
+  recipientId: number
+  cargoOwnerId: number
+  policyOwnerName: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -85,18 +108,27 @@ export type CargoCountAggregateOutputType = {
 export type CargoAvgAggregateInputType = {
   id?: true
   manifestId?: true
+  position?: true
   quantity?: true
+  senderId?: true
+  recipientId?: true
+  cargoOwnerId?: true
 }
 
 export type CargoSumAggregateInputType = {
   id?: true
   manifestId?: true
+  position?: true
   quantity?: true
+  senderId?: true
+  recipientId?: true
+  cargoOwnerId?: true
 }
 
 export type CargoMinAggregateInputType = {
   id?: true
   manifestId?: true
+  position?: true
   remittanceNumber?: true
   measurementUnit?: true
   quantity?: true
@@ -104,6 +136,10 @@ export type CargoMinAggregateInputType = {
   packaging?: true
   productCode?: true
   transportedProduct?: true
+  senderId?: true
+  recipientId?: true
+  cargoOwnerId?: true
+  policyOwnerName?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -111,6 +147,7 @@ export type CargoMinAggregateInputType = {
 export type CargoMaxAggregateInputType = {
   id?: true
   manifestId?: true
+  position?: true
   remittanceNumber?: true
   measurementUnit?: true
   quantity?: true
@@ -118,6 +155,10 @@ export type CargoMaxAggregateInputType = {
   packaging?: true
   productCode?: true
   transportedProduct?: true
+  senderId?: true
+  recipientId?: true
+  cargoOwnerId?: true
+  policyOwnerName?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -125,6 +166,7 @@ export type CargoMaxAggregateInputType = {
 export type CargoCountAggregateInputType = {
   id?: true
   manifestId?: true
+  position?: true
   remittanceNumber?: true
   measurementUnit?: true
   quantity?: true
@@ -132,6 +174,10 @@ export type CargoCountAggregateInputType = {
   packaging?: true
   productCode?: true
   transportedProduct?: true
+  senderId?: true
+  recipientId?: true
+  cargoOwnerId?: true
+  policyOwnerName?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -226,6 +272,7 @@ export type CargoGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type CargoGroupByOutputType = {
   id: bigint
   manifestId: bigint
+  position: number
   remittanceNumber: string
   measurementUnit: string | null
   quantity: runtime.Decimal | null
@@ -233,6 +280,10 @@ export type CargoGroupByOutputType = {
   packaging: string | null
   productCode: string | null
   transportedProduct: string | null
+  senderId: bigint | null
+  recipientId: bigint | null
+  cargoOwnerId: bigint | null
+  policyOwnerName: string | null
   createdAt: Date
   updatedAt: Date | null
   _count: CargoCountAggregateOutputType | null
@@ -263,6 +314,7 @@ export type CargoWhereInput = {
   NOT?: Prisma.CargoWhereInput | Prisma.CargoWhereInput[]
   id?: Prisma.BigIntFilter<"Cargo"> | bigint | number
   manifestId?: Prisma.BigIntFilter<"Cargo"> | bigint | number
+  position?: Prisma.IntFilter<"Cargo"> | number
   remittanceNumber?: Prisma.StringFilter<"Cargo"> | string
   measurementUnit?: Prisma.StringNullableFilter<"Cargo"> | string | null
   quantity?: Prisma.DecimalNullableFilter<"Cargo"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -270,14 +322,22 @@ export type CargoWhereInput = {
   packaging?: Prisma.StringNullableFilter<"Cargo"> | string | null
   productCode?: Prisma.StringNullableFilter<"Cargo"> | string | null
   transportedProduct?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  senderId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  recipientId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  cargoOwnerId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  policyOwnerName?: Prisma.StringNullableFilter<"Cargo"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cargo"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Cargo"> | Date | string | null
   manifest?: Prisma.XOR<Prisma.ManifestScalarRelationFilter, Prisma.ManifestWhereInput>
+  sender?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
+  recipient?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
+  cargoOwner?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
 }
 
 export type CargoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   remittanceNumber?: Prisma.SortOrder
   measurementUnit?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,17 +345,26 @@ export type CargoOrderByWithRelationInput = {
   packaging?: Prisma.SortOrderInput | Prisma.SortOrder
   productCode?: Prisma.SortOrderInput | Prisma.SortOrder
   transportedProduct?: Prisma.SortOrderInput | Prisma.SortOrder
+  senderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  recipientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  policyOwnerName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   manifest?: Prisma.ManifestOrderByWithRelationInput
+  sender?: Prisma.PersonOrCompanyOrderByWithRelationInput
+  recipient?: Prisma.PersonOrCompanyOrderByWithRelationInput
+  cargoOwner?: Prisma.PersonOrCompanyOrderByWithRelationInput
 }
 
 export type CargoWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
-  manifestId?: bigint | number
+  manifestId_position?: Prisma.CargoManifestIdPositionCompoundUniqueInput
   AND?: Prisma.CargoWhereInput | Prisma.CargoWhereInput[]
   OR?: Prisma.CargoWhereInput[]
   NOT?: Prisma.CargoWhereInput | Prisma.CargoWhereInput[]
+  manifestId?: Prisma.BigIntFilter<"Cargo"> | bigint | number
+  position?: Prisma.IntFilter<"Cargo"> | number
   remittanceNumber?: Prisma.StringFilter<"Cargo"> | string
   measurementUnit?: Prisma.StringNullableFilter<"Cargo"> | string | null
   quantity?: Prisma.DecimalNullableFilter<"Cargo"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -303,14 +372,22 @@ export type CargoWhereUniqueInput = Prisma.AtLeast<{
   packaging?: Prisma.StringNullableFilter<"Cargo"> | string | null
   productCode?: Prisma.StringNullableFilter<"Cargo"> | string | null
   transportedProduct?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  senderId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  recipientId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  cargoOwnerId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  policyOwnerName?: Prisma.StringNullableFilter<"Cargo"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cargo"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Cargo"> | Date | string | null
   manifest?: Prisma.XOR<Prisma.ManifestScalarRelationFilter, Prisma.ManifestWhereInput>
-}, "id" | "manifestId">
+  sender?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
+  recipient?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
+  cargoOwner?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
+}, "id" | "manifestId_position">
 
 export type CargoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   remittanceNumber?: Prisma.SortOrder
   measurementUnit?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -318,6 +395,10 @@ export type CargoOrderByWithAggregationInput = {
   packaging?: Prisma.SortOrderInput | Prisma.SortOrder
   productCode?: Prisma.SortOrderInput | Prisma.SortOrder
   transportedProduct?: Prisma.SortOrderInput | Prisma.SortOrder
+  senderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  recipientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  policyOwnerName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CargoCountOrderByAggregateInput
@@ -333,6 +414,7 @@ export type CargoScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CargoScalarWhereWithAggregatesInput | Prisma.CargoScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"Cargo"> | bigint | number
   manifestId?: Prisma.BigIntWithAggregatesFilter<"Cargo"> | bigint | number
+  position?: Prisma.IntWithAggregatesFilter<"Cargo"> | number
   remittanceNumber?: Prisma.StringWithAggregatesFilter<"Cargo"> | string
   measurementUnit?: Prisma.StringNullableWithAggregatesFilter<"Cargo"> | string | null
   quantity?: Prisma.DecimalNullableWithAggregatesFilter<"Cargo"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -340,12 +422,17 @@ export type CargoScalarWhereWithAggregatesInput = {
   packaging?: Prisma.StringNullableWithAggregatesFilter<"Cargo"> | string | null
   productCode?: Prisma.StringNullableWithAggregatesFilter<"Cargo"> | string | null
   transportedProduct?: Prisma.StringNullableWithAggregatesFilter<"Cargo"> | string | null
+  senderId?: Prisma.BigIntNullableWithAggregatesFilter<"Cargo"> | bigint | number | null
+  recipientId?: Prisma.BigIntNullableWithAggregatesFilter<"Cargo"> | bigint | number | null
+  cargoOwnerId?: Prisma.BigIntNullableWithAggregatesFilter<"Cargo"> | bigint | number | null
+  policyOwnerName?: Prisma.StringNullableWithAggregatesFilter<"Cargo"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Cargo"> | Date | string
   updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Cargo"> | Date | string | null
 }
 
 export type CargoCreateInput = {
   id?: bigint | number
+  position?: number
   remittanceNumber: string
   measurementUnit?: string | null
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -353,14 +440,19 @@ export type CargoCreateInput = {
   packaging?: string | null
   productCode?: string | null
   transportedProduct?: string | null
+  policyOwnerName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
   manifest: Prisma.ManifestCreateNestedOneWithoutCargoInput
+  sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSentCargoInput
+  recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutReceivedCargoInput
+  cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutOwnedCargoInput
 }
 
 export type CargoUncheckedCreateInput = {
   id?: bigint | number
   manifestId: bigint | number
+  position?: number
   remittanceNumber: string
   measurementUnit?: string | null
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -368,12 +460,17 @@ export type CargoUncheckedCreateInput = {
   packaging?: string | null
   productCode?: string | null
   transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
 
 export type CargoUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -381,14 +478,19 @@ export type CargoUpdateInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   manifest?: Prisma.ManifestUpdateOneRequiredWithoutCargoNestedInput
+  sender?: Prisma.PersonOrCompanyUpdateOneWithoutSentCargoNestedInput
+  recipient?: Prisma.PersonOrCompanyUpdateOneWithoutReceivedCargoNestedInput
+  cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutOwnedCargoNestedInput
 }
 
 export type CargoUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -396,6 +498,10 @@ export type CargoUncheckedUpdateInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -403,6 +509,7 @@ export type CargoUncheckedUpdateInput = {
 export type CargoCreateManyInput = {
   id?: bigint | number
   manifestId: bigint | number
+  position?: number
   remittanceNumber: string
   measurementUnit?: string | null
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -410,12 +517,17 @@ export type CargoCreateManyInput = {
   packaging?: string | null
   productCode?: string | null
   transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
 
 export type CargoUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -423,6 +535,7 @@ export type CargoUpdateManyMutationInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -430,6 +543,7 @@ export type CargoUpdateManyMutationInput = {
 export type CargoUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -437,18 +551,33 @@ export type CargoUncheckedUpdateManyInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type CargoNullableScalarRelationFilter = {
-  is?: Prisma.CargoWhereInput | null
-  isNot?: Prisma.CargoWhereInput | null
+export type CargoListRelationFilter = {
+  every?: Prisma.CargoWhereInput
+  some?: Prisma.CargoWhereInput
+  none?: Prisma.CargoWhereInput
+}
+
+export type CargoOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type CargoManifestIdPositionCompoundUniqueInput = {
+  manifestId: bigint | number
+  position: number
 }
 
 export type CargoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   remittanceNumber?: Prisma.SortOrder
   measurementUnit?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -456,6 +585,10 @@ export type CargoCountOrderByAggregateInput = {
   packaging?: Prisma.SortOrder
   productCode?: Prisma.SortOrder
   transportedProduct?: Prisma.SortOrder
+  senderId?: Prisma.SortOrder
+  recipientId?: Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrder
+  policyOwnerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -463,12 +596,17 @@ export type CargoCountOrderByAggregateInput = {
 export type CargoAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  senderId?: Prisma.SortOrder
+  recipientId?: Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrder
 }
 
 export type CargoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   remittanceNumber?: Prisma.SortOrder
   measurementUnit?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -476,6 +614,10 @@ export type CargoMaxOrderByAggregateInput = {
   packaging?: Prisma.SortOrder
   productCode?: Prisma.SortOrder
   transportedProduct?: Prisma.SortOrder
+  senderId?: Prisma.SortOrder
+  recipientId?: Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrder
+  policyOwnerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -483,6 +625,7 @@ export type CargoMaxOrderByAggregateInput = {
 export type CargoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   remittanceNumber?: Prisma.SortOrder
   measurementUnit?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -490,6 +633,10 @@ export type CargoMinOrderByAggregateInput = {
   packaging?: Prisma.SortOrder
   productCode?: Prisma.SortOrder
   transportedProduct?: Prisma.SortOrder
+  senderId?: Prisma.SortOrder
+  recipientId?: Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrder
+  policyOwnerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -497,43 +644,192 @@ export type CargoMinOrderByAggregateInput = {
 export type CargoSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   manifestId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  senderId?: Prisma.SortOrder
+  recipientId?: Prisma.SortOrder
+  cargoOwnerId?: Prisma.SortOrder
 }
 
-export type CargoCreateNestedOneWithoutManifestInput = {
-  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
-  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput
-  connect?: Prisma.CargoWhereUniqueInput
+export type CargoCreateNestedManyWithoutCargoOwnerInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput> | Prisma.CargoCreateWithoutCargoOwnerInput[] | Prisma.CargoUncheckedCreateWithoutCargoOwnerInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutCargoOwnerInput | Prisma.CargoCreateOrConnectWithoutCargoOwnerInput[]
+  createMany?: Prisma.CargoCreateManyCargoOwnerInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
 }
 
-export type CargoUncheckedCreateNestedOneWithoutManifestInput = {
-  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
-  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput
-  connect?: Prisma.CargoWhereUniqueInput
+export type CargoCreateNestedManyWithoutSenderInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput> | Prisma.CargoCreateWithoutSenderInput[] | Prisma.CargoUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutSenderInput | Prisma.CargoCreateOrConnectWithoutSenderInput[]
+  createMany?: Prisma.CargoCreateManySenderInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
 }
 
-export type CargoUpdateOneWithoutManifestNestedInput = {
-  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
-  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput
-  upsert?: Prisma.CargoUpsertWithoutManifestInput
-  disconnect?: Prisma.CargoWhereInput | boolean
-  delete?: Prisma.CargoWhereInput | boolean
-  connect?: Prisma.CargoWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CargoUpdateToOneWithWhereWithoutManifestInput, Prisma.CargoUpdateWithoutManifestInput>, Prisma.CargoUncheckedUpdateWithoutManifestInput>
+export type CargoCreateNestedManyWithoutRecipientInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput> | Prisma.CargoCreateWithoutRecipientInput[] | Prisma.CargoUncheckedCreateWithoutRecipientInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutRecipientInput | Prisma.CargoCreateOrConnectWithoutRecipientInput[]
+  createMany?: Prisma.CargoCreateManyRecipientInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
 }
 
-export type CargoUncheckedUpdateOneWithoutManifestNestedInput = {
-  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
-  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput
-  upsert?: Prisma.CargoUpsertWithoutManifestInput
-  disconnect?: Prisma.CargoWhereInput | boolean
-  delete?: Prisma.CargoWhereInput | boolean
-  connect?: Prisma.CargoWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CargoUpdateToOneWithWhereWithoutManifestInput, Prisma.CargoUpdateWithoutManifestInput>, Prisma.CargoUncheckedUpdateWithoutManifestInput>
+export type CargoUncheckedCreateNestedManyWithoutCargoOwnerInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput> | Prisma.CargoCreateWithoutCargoOwnerInput[] | Prisma.CargoUncheckedCreateWithoutCargoOwnerInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutCargoOwnerInput | Prisma.CargoCreateOrConnectWithoutCargoOwnerInput[]
+  createMany?: Prisma.CargoCreateManyCargoOwnerInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
 }
 
-export type CargoCreateWithoutManifestInput = {
+export type CargoUncheckedCreateNestedManyWithoutSenderInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput> | Prisma.CargoCreateWithoutSenderInput[] | Prisma.CargoUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutSenderInput | Prisma.CargoCreateOrConnectWithoutSenderInput[]
+  createMany?: Prisma.CargoCreateManySenderInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+}
+
+export type CargoUncheckedCreateNestedManyWithoutRecipientInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput> | Prisma.CargoCreateWithoutRecipientInput[] | Prisma.CargoUncheckedCreateWithoutRecipientInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutRecipientInput | Prisma.CargoCreateOrConnectWithoutRecipientInput[]
+  createMany?: Prisma.CargoCreateManyRecipientInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+}
+
+export type CargoUpdateManyWithoutCargoOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput> | Prisma.CargoCreateWithoutCargoOwnerInput[] | Prisma.CargoUncheckedCreateWithoutCargoOwnerInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutCargoOwnerInput | Prisma.CargoCreateOrConnectWithoutCargoOwnerInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutCargoOwnerInput | Prisma.CargoUpsertWithWhereUniqueWithoutCargoOwnerInput[]
+  createMany?: Prisma.CargoCreateManyCargoOwnerInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutCargoOwnerInput | Prisma.CargoUpdateWithWhereUniqueWithoutCargoOwnerInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutCargoOwnerInput | Prisma.CargoUpdateManyWithWhereWithoutCargoOwnerInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUpdateManyWithoutSenderNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput> | Prisma.CargoCreateWithoutSenderInput[] | Prisma.CargoUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutSenderInput | Prisma.CargoCreateOrConnectWithoutSenderInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutSenderInput | Prisma.CargoUpsertWithWhereUniqueWithoutSenderInput[]
+  createMany?: Prisma.CargoCreateManySenderInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutSenderInput | Prisma.CargoUpdateWithWhereUniqueWithoutSenderInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutSenderInput | Prisma.CargoUpdateManyWithWhereWithoutSenderInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUpdateManyWithoutRecipientNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput> | Prisma.CargoCreateWithoutRecipientInput[] | Prisma.CargoUncheckedCreateWithoutRecipientInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutRecipientInput | Prisma.CargoCreateOrConnectWithoutRecipientInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutRecipientInput | Prisma.CargoUpsertWithWhereUniqueWithoutRecipientInput[]
+  createMany?: Prisma.CargoCreateManyRecipientInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutRecipientInput | Prisma.CargoUpdateWithWhereUniqueWithoutRecipientInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutRecipientInput | Prisma.CargoUpdateManyWithWhereWithoutRecipientInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUncheckedUpdateManyWithoutCargoOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput> | Prisma.CargoCreateWithoutCargoOwnerInput[] | Prisma.CargoUncheckedCreateWithoutCargoOwnerInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutCargoOwnerInput | Prisma.CargoCreateOrConnectWithoutCargoOwnerInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutCargoOwnerInput | Prisma.CargoUpsertWithWhereUniqueWithoutCargoOwnerInput[]
+  createMany?: Prisma.CargoCreateManyCargoOwnerInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutCargoOwnerInput | Prisma.CargoUpdateWithWhereUniqueWithoutCargoOwnerInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutCargoOwnerInput | Prisma.CargoUpdateManyWithWhereWithoutCargoOwnerInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUncheckedUpdateManyWithoutSenderNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput> | Prisma.CargoCreateWithoutSenderInput[] | Prisma.CargoUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutSenderInput | Prisma.CargoCreateOrConnectWithoutSenderInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutSenderInput | Prisma.CargoUpsertWithWhereUniqueWithoutSenderInput[]
+  createMany?: Prisma.CargoCreateManySenderInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutSenderInput | Prisma.CargoUpdateWithWhereUniqueWithoutSenderInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutSenderInput | Prisma.CargoUpdateManyWithWhereWithoutSenderInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUncheckedUpdateManyWithoutRecipientNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput> | Prisma.CargoCreateWithoutRecipientInput[] | Prisma.CargoUncheckedCreateWithoutRecipientInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutRecipientInput | Prisma.CargoCreateOrConnectWithoutRecipientInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutRecipientInput | Prisma.CargoUpsertWithWhereUniqueWithoutRecipientInput[]
+  createMany?: Prisma.CargoCreateManyRecipientInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutRecipientInput | Prisma.CargoUpdateWithWhereUniqueWithoutRecipientInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutRecipientInput | Prisma.CargoUpdateManyWithWhereWithoutRecipientInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoCreateNestedManyWithoutManifestInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput> | Prisma.CargoCreateWithoutManifestInput[] | Prisma.CargoUncheckedCreateWithoutManifestInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput | Prisma.CargoCreateOrConnectWithoutManifestInput[]
+  createMany?: Prisma.CargoCreateManyManifestInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+}
+
+export type CargoUncheckedCreateNestedManyWithoutManifestInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput> | Prisma.CargoCreateWithoutManifestInput[] | Prisma.CargoUncheckedCreateWithoutManifestInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput | Prisma.CargoCreateOrConnectWithoutManifestInput[]
+  createMany?: Prisma.CargoCreateManyManifestInputEnvelope
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+}
+
+export type CargoUpdateManyWithoutManifestNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput> | Prisma.CargoCreateWithoutManifestInput[] | Prisma.CargoUncheckedCreateWithoutManifestInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput | Prisma.CargoCreateOrConnectWithoutManifestInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutManifestInput | Prisma.CargoUpsertWithWhereUniqueWithoutManifestInput[]
+  createMany?: Prisma.CargoCreateManyManifestInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutManifestInput | Prisma.CargoUpdateWithWhereUniqueWithoutManifestInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutManifestInput | Prisma.CargoUpdateManyWithWhereWithoutManifestInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type CargoUncheckedUpdateManyWithoutManifestNestedInput = {
+  create?: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput> | Prisma.CargoCreateWithoutManifestInput[] | Prisma.CargoUncheckedCreateWithoutManifestInput[]
+  connectOrCreate?: Prisma.CargoCreateOrConnectWithoutManifestInput | Prisma.CargoCreateOrConnectWithoutManifestInput[]
+  upsert?: Prisma.CargoUpsertWithWhereUniqueWithoutManifestInput | Prisma.CargoUpsertWithWhereUniqueWithoutManifestInput[]
+  createMany?: Prisma.CargoCreateManyManifestInputEnvelope
+  set?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  disconnect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  delete?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  connect?: Prisma.CargoWhereUniqueInput | Prisma.CargoWhereUniqueInput[]
+  update?: Prisma.CargoUpdateWithWhereUniqueWithoutManifestInput | Prisma.CargoUpdateWithWhereUniqueWithoutManifestInput[]
+  updateMany?: Prisma.CargoUpdateManyWithWhereWithoutManifestInput | Prisma.CargoUpdateManyWithWhereWithoutManifestInput[]
+  deleteMany?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type CargoCreateWithoutCargoOwnerInput = {
   id?: bigint | number
+  position?: number
   remittanceNumber: string
   measurementUnit?: string | null
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -541,12 +837,45 @@ export type CargoCreateWithoutManifestInput = {
   packaging?: string | null
   productCode?: string | null
   transportedProduct?: string | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  manifest: Prisma.ManifestCreateNestedOneWithoutCargoInput
+  sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSentCargoInput
+  recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutReceivedCargoInput
+}
+
+export type CargoUncheckedCreateWithoutCargoOwnerInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  policyOwnerName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
 
-export type CargoUncheckedCreateWithoutManifestInput = {
+export type CargoCreateOrConnectWithoutCargoOwnerInput = {
+  where: Prisma.CargoWhereUniqueInput
+  create: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput>
+}
+
+export type CargoCreateManyCargoOwnerInputEnvelope = {
+  data: Prisma.CargoCreateManyCargoOwnerInput | Prisma.CargoCreateManyCargoOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type CargoCreateWithoutSenderInput = {
   id?: bigint | number
+  position?: number
   remittanceNumber: string
   measurementUnit?: string | null
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -554,6 +883,190 @@ export type CargoUncheckedCreateWithoutManifestInput = {
   packaging?: string | null
   productCode?: string | null
   transportedProduct?: string | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  manifest: Prisma.ManifestCreateNestedOneWithoutCargoInput
+  recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutReceivedCargoInput
+  cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutOwnedCargoInput
+}
+
+export type CargoUncheckedCreateWithoutSenderInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoCreateOrConnectWithoutSenderInput = {
+  where: Prisma.CargoWhereUniqueInput
+  create: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput>
+}
+
+export type CargoCreateManySenderInputEnvelope = {
+  data: Prisma.CargoCreateManySenderInput | Prisma.CargoCreateManySenderInput[]
+  skipDuplicates?: boolean
+}
+
+export type CargoCreateWithoutRecipientInput = {
+  id?: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  manifest: Prisma.ManifestCreateNestedOneWithoutCargoInput
+  sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSentCargoInput
+  cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutOwnedCargoInput
+}
+
+export type CargoUncheckedCreateWithoutRecipientInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoCreateOrConnectWithoutRecipientInput = {
+  where: Prisma.CargoWhereUniqueInput
+  create: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput>
+}
+
+export type CargoCreateManyRecipientInputEnvelope = {
+  data: Prisma.CargoCreateManyRecipientInput | Prisma.CargoCreateManyRecipientInput[]
+  skipDuplicates?: boolean
+}
+
+export type CargoUpsertWithWhereUniqueWithoutCargoOwnerInput = {
+  where: Prisma.CargoWhereUniqueInput
+  update: Prisma.XOR<Prisma.CargoUpdateWithoutCargoOwnerInput, Prisma.CargoUncheckedUpdateWithoutCargoOwnerInput>
+  create: Prisma.XOR<Prisma.CargoCreateWithoutCargoOwnerInput, Prisma.CargoUncheckedCreateWithoutCargoOwnerInput>
+}
+
+export type CargoUpdateWithWhereUniqueWithoutCargoOwnerInput = {
+  where: Prisma.CargoWhereUniqueInput
+  data: Prisma.XOR<Prisma.CargoUpdateWithoutCargoOwnerInput, Prisma.CargoUncheckedUpdateWithoutCargoOwnerInput>
+}
+
+export type CargoUpdateManyWithWhereWithoutCargoOwnerInput = {
+  where: Prisma.CargoScalarWhereInput
+  data: Prisma.XOR<Prisma.CargoUpdateManyMutationInput, Prisma.CargoUncheckedUpdateManyWithoutCargoOwnerInput>
+}
+
+export type CargoScalarWhereInput = {
+  AND?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+  OR?: Prisma.CargoScalarWhereInput[]
+  NOT?: Prisma.CargoScalarWhereInput | Prisma.CargoScalarWhereInput[]
+  id?: Prisma.BigIntFilter<"Cargo"> | bigint | number
+  manifestId?: Prisma.BigIntFilter<"Cargo"> | bigint | number
+  position?: Prisma.IntFilter<"Cargo"> | number
+  remittanceNumber?: Prisma.StringFilter<"Cargo"> | string
+  measurementUnit?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  quantity?: Prisma.DecimalNullableFilter<"Cargo"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  packaging?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  productCode?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  transportedProduct?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  senderId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  recipientId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  cargoOwnerId?: Prisma.BigIntNullableFilter<"Cargo"> | bigint | number | null
+  policyOwnerName?: Prisma.StringNullableFilter<"Cargo"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Cargo"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Cargo"> | Date | string | null
+}
+
+export type CargoUpsertWithWhereUniqueWithoutSenderInput = {
+  where: Prisma.CargoWhereUniqueInput
+  update: Prisma.XOR<Prisma.CargoUpdateWithoutSenderInput, Prisma.CargoUncheckedUpdateWithoutSenderInput>
+  create: Prisma.XOR<Prisma.CargoCreateWithoutSenderInput, Prisma.CargoUncheckedCreateWithoutSenderInput>
+}
+
+export type CargoUpdateWithWhereUniqueWithoutSenderInput = {
+  where: Prisma.CargoWhereUniqueInput
+  data: Prisma.XOR<Prisma.CargoUpdateWithoutSenderInput, Prisma.CargoUncheckedUpdateWithoutSenderInput>
+}
+
+export type CargoUpdateManyWithWhereWithoutSenderInput = {
+  where: Prisma.CargoScalarWhereInput
+  data: Prisma.XOR<Prisma.CargoUpdateManyMutationInput, Prisma.CargoUncheckedUpdateManyWithoutSenderInput>
+}
+
+export type CargoUpsertWithWhereUniqueWithoutRecipientInput = {
+  where: Prisma.CargoWhereUniqueInput
+  update: Prisma.XOR<Prisma.CargoUpdateWithoutRecipientInput, Prisma.CargoUncheckedUpdateWithoutRecipientInput>
+  create: Prisma.XOR<Prisma.CargoCreateWithoutRecipientInput, Prisma.CargoUncheckedCreateWithoutRecipientInput>
+}
+
+export type CargoUpdateWithWhereUniqueWithoutRecipientInput = {
+  where: Prisma.CargoWhereUniqueInput
+  data: Prisma.XOR<Prisma.CargoUpdateWithoutRecipientInput, Prisma.CargoUncheckedUpdateWithoutRecipientInput>
+}
+
+export type CargoUpdateManyWithWhereWithoutRecipientInput = {
+  where: Prisma.CargoScalarWhereInput
+  data: Prisma.XOR<Prisma.CargoUpdateManyMutationInput, Prisma.CargoUncheckedUpdateManyWithoutRecipientInput>
+}
+
+export type CargoCreateWithoutManifestInput = {
+  id?: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSentCargoInput
+  recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutReceivedCargoInput
+  cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutOwnedCargoInput
+}
+
+export type CargoUncheckedCreateWithoutManifestInput = {
+  id?: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
@@ -563,19 +1076,84 @@ export type CargoCreateOrConnectWithoutManifestInput = {
   create: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
 }
 
-export type CargoUpsertWithoutManifestInput = {
-  update: Prisma.XOR<Prisma.CargoUpdateWithoutManifestInput, Prisma.CargoUncheckedUpdateWithoutManifestInput>
-  create: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
-  where?: Prisma.CargoWhereInput
+export type CargoCreateManyManifestInputEnvelope = {
+  data: Prisma.CargoCreateManyManifestInput | Prisma.CargoCreateManyManifestInput[]
+  skipDuplicates?: boolean
 }
 
-export type CargoUpdateToOneWithWhereWithoutManifestInput = {
-  where?: Prisma.CargoWhereInput
+export type CargoUpsertWithWhereUniqueWithoutManifestInput = {
+  where: Prisma.CargoWhereUniqueInput
+  update: Prisma.XOR<Prisma.CargoUpdateWithoutManifestInput, Prisma.CargoUncheckedUpdateWithoutManifestInput>
+  create: Prisma.XOR<Prisma.CargoCreateWithoutManifestInput, Prisma.CargoUncheckedCreateWithoutManifestInput>
+}
+
+export type CargoUpdateWithWhereUniqueWithoutManifestInput = {
+  where: Prisma.CargoWhereUniqueInput
   data: Prisma.XOR<Prisma.CargoUpdateWithoutManifestInput, Prisma.CargoUncheckedUpdateWithoutManifestInput>
 }
 
-export type CargoUpdateWithoutManifestInput = {
+export type CargoUpdateManyWithWhereWithoutManifestInput = {
+  where: Prisma.CargoScalarWhereInput
+  data: Prisma.XOR<Prisma.CargoUpdateManyMutationInput, Prisma.CargoUncheckedUpdateManyWithoutManifestInput>
+}
+
+export type CargoCreateManyCargoOwnerInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoCreateManySenderInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoCreateManyRecipientInput = {
+  id?: bigint | number
+  manifestId: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoUpdateWithoutCargoOwnerInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -583,12 +1161,36 @@ export type CargoUpdateWithoutManifestInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  manifest?: Prisma.ManifestUpdateOneRequiredWithoutCargoNestedInput
+  sender?: Prisma.PersonOrCompanyUpdateOneWithoutSentCargoNestedInput
+  recipient?: Prisma.PersonOrCompanyUpdateOneWithoutReceivedCargoNestedInput
+}
+
+export type CargoUncheckedUpdateWithoutCargoOwnerInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type CargoUncheckedUpdateWithoutManifestInput = {
+export type CargoUncheckedUpdateManyWithoutCargoOwnerInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -596,6 +1198,189 @@ export type CargoUncheckedUpdateWithoutManifestInput = {
   packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoUpdateWithoutSenderInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  manifest?: Prisma.ManifestUpdateOneRequiredWithoutCargoNestedInput
+  recipient?: Prisma.PersonOrCompanyUpdateOneWithoutReceivedCargoNestedInput
+  cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutOwnedCargoNestedInput
+}
+
+export type CargoUncheckedUpdateWithoutSenderInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoUncheckedUpdateManyWithoutSenderInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoUpdateWithoutRecipientInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  manifest?: Prisma.ManifestUpdateOneRequiredWithoutCargoNestedInput
+  sender?: Prisma.PersonOrCompanyUpdateOneWithoutSentCargoNestedInput
+  cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutOwnedCargoNestedInput
+}
+
+export type CargoUncheckedUpdateWithoutRecipientInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoUncheckedUpdateManyWithoutRecipientInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  manifestId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoCreateManyManifestInput = {
+  id?: bigint | number
+  position?: number
+  remittanceNumber: string
+  measurementUnit?: string | null
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: string | null
+  packaging?: string | null
+  productCode?: string | null
+  transportedProduct?: string | null
+  senderId?: bigint | number | null
+  recipientId?: bigint | number | null
+  cargoOwnerId?: bigint | number | null
+  policyOwnerName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+}
+
+export type CargoUpdateWithoutManifestInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sender?: Prisma.PersonOrCompanyUpdateOneWithoutSentCargoNestedInput
+  recipient?: Prisma.PersonOrCompanyUpdateOneWithoutReceivedCargoNestedInput
+  cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutOwnedCargoNestedInput
+}
+
+export type CargoUncheckedUpdateWithoutManifestInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CargoUncheckedUpdateManyWithoutManifestInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  remittanceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  measurementUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packaging?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transportedProduct?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  recipientId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  cargoOwnerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  policyOwnerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -605,6 +1390,7 @@ export type CargoUncheckedUpdateWithoutManifestInput = {
 export type CargoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   manifestId?: boolean
+  position?: boolean
   remittanceNumber?: boolean
   measurementUnit?: boolean
   quantity?: boolean
@@ -612,14 +1398,22 @@ export type CargoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   packaging?: boolean
   productCode?: boolean
   transportedProduct?: boolean
+  senderId?: boolean
+  recipientId?: boolean
+  cargoOwnerId?: boolean
+  policyOwnerName?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }, ExtArgs["result"]["cargo"]>
 
 export type CargoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   manifestId?: boolean
+  position?: boolean
   remittanceNumber?: boolean
   measurementUnit?: boolean
   quantity?: boolean
@@ -627,14 +1421,22 @@ export type CargoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   packaging?: boolean
   productCode?: boolean
   transportedProduct?: boolean
+  senderId?: boolean
+  recipientId?: boolean
+  cargoOwnerId?: boolean
+  policyOwnerName?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }, ExtArgs["result"]["cargo"]>
 
 export type CargoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   manifestId?: boolean
+  position?: boolean
   remittanceNumber?: boolean
   measurementUnit?: boolean
   quantity?: boolean
@@ -642,14 +1444,22 @@ export type CargoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   packaging?: boolean
   productCode?: boolean
   transportedProduct?: boolean
+  senderId?: boolean
+  recipientId?: boolean
+  cargoOwnerId?: boolean
+  policyOwnerName?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }, ExtArgs["result"]["cargo"]>
 
 export type CargoSelectScalar = {
   id?: boolean
   manifestId?: boolean
+  position?: boolean
   remittanceNumber?: boolean
   measurementUnit?: boolean
   quantity?: boolean
@@ -657,29 +1467,46 @@ export type CargoSelectScalar = {
   packaging?: boolean
   productCode?: boolean
   transportedProduct?: boolean
+  senderId?: boolean
+  recipientId?: boolean
+  cargoOwnerId?: boolean
+  policyOwnerName?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CargoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "manifestId" | "remittanceNumber" | "measurementUnit" | "quantity" | "nature" | "packaging" | "productCode" | "transportedProduct" | "createdAt" | "updatedAt", ExtArgs["result"]["cargo"]>
+export type CargoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "manifestId" | "position" | "remittanceNumber" | "measurementUnit" | "quantity" | "nature" | "packaging" | "productCode" | "transportedProduct" | "senderId" | "recipientId" | "cargoOwnerId" | "policyOwnerName" | "createdAt" | "updatedAt", ExtArgs["result"]["cargo"]>
 export type CargoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }
 export type CargoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }
 export type CargoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manifest?: boolean | Prisma.ManifestDefaultArgs<ExtArgs>
+  sender?: boolean | Prisma.Cargo$senderArgs<ExtArgs>
+  recipient?: boolean | Prisma.Cargo$recipientArgs<ExtArgs>
+  cargoOwner?: boolean | Prisma.Cargo$cargoOwnerArgs<ExtArgs>
 }
 
 export type $CargoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Cargo"
   objects: {
     manifest: Prisma.$ManifestPayload<ExtArgs>
+    sender: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
+    recipient: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
+    cargoOwner: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     manifestId: bigint
+    position: number
     remittanceNumber: string
     measurementUnit: string | null
     quantity: runtime.Decimal | null
@@ -687,6 +1514,10 @@ export type $CargoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     packaging: string | null
     productCode: string | null
     transportedProduct: string | null
+    senderId: bigint | null
+    recipientId: bigint | null
+    cargoOwnerId: bigint | null
+    policyOwnerName: string | null
     createdAt: Date
     updatedAt: Date | null
   }, ExtArgs["result"]["cargo"]>
@@ -1084,6 +1915,9 @@ readonly fields: CargoFieldRefs;
 export interface Prisma__CargoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   manifest<T extends Prisma.ManifestDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManifestDefaultArgs<ExtArgs>>): Prisma.Prisma__ManifestClient<runtime.Types.Result.GetResult<Prisma.$ManifestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sender<T extends Prisma.Cargo$senderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cargo$senderArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  recipient<T extends Prisma.Cargo$recipientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cargo$recipientArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cargoOwner<T extends Prisma.Cargo$cargoOwnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cargo$cargoOwnerArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1115,6 +1949,7 @@ export interface Prisma__CargoClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface CargoFieldRefs {
   readonly id: Prisma.FieldRef<"Cargo", 'BigInt'>
   readonly manifestId: Prisma.FieldRef<"Cargo", 'BigInt'>
+  readonly position: Prisma.FieldRef<"Cargo", 'Int'>
   readonly remittanceNumber: Prisma.FieldRef<"Cargo", 'String'>
   readonly measurementUnit: Prisma.FieldRef<"Cargo", 'String'>
   readonly quantity: Prisma.FieldRef<"Cargo", 'Decimal'>
@@ -1122,6 +1957,10 @@ export interface CargoFieldRefs {
   readonly packaging: Prisma.FieldRef<"Cargo", 'String'>
   readonly productCode: Prisma.FieldRef<"Cargo", 'String'>
   readonly transportedProduct: Prisma.FieldRef<"Cargo", 'String'>
+  readonly senderId: Prisma.FieldRef<"Cargo", 'BigInt'>
+  readonly recipientId: Prisma.FieldRef<"Cargo", 'BigInt'>
+  readonly cargoOwnerId: Prisma.FieldRef<"Cargo", 'BigInt'>
+  readonly policyOwnerName: Prisma.FieldRef<"Cargo", 'String'>
   readonly createdAt: Prisma.FieldRef<"Cargo", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Cargo", 'DateTime'>
 }
@@ -1522,6 +2361,63 @@ export type CargoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Cargos to delete.
    */
   limit?: number
+}
+
+/**
+ * Cargo.sender
+ */
+export type Cargo$senderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PersonOrCompany
+   */
+  select?: Prisma.PersonOrCompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PersonOrCompany
+   */
+  omit?: Prisma.PersonOrCompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonOrCompanyInclude<ExtArgs> | null
+  where?: Prisma.PersonOrCompanyWhereInput
+}
+
+/**
+ * Cargo.recipient
+ */
+export type Cargo$recipientArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PersonOrCompany
+   */
+  select?: Prisma.PersonOrCompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PersonOrCompany
+   */
+  omit?: Prisma.PersonOrCompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonOrCompanyInclude<ExtArgs> | null
+  where?: Prisma.PersonOrCompanyWhereInput
+}
+
+/**
+ * Cargo.cargoOwner
+ */
+export type Cargo$cargoOwnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PersonOrCompany
+   */
+  select?: Prisma.PersonOrCompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PersonOrCompany
+   */
+  omit?: Prisma.PersonOrCompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonOrCompanyInclude<ExtArgs> | null
+  where?: Prisma.PersonOrCompanyWhereInput
 }
 
 /**

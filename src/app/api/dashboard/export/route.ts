@@ -22,7 +22,10 @@ export async function GET(request: Request) {
   ];
   const rows = manifests.map((m) => [
     m.manifestNumber, m.authorizationNumber, m.issueDate, m.company.name, m.company.nit, m.origin, m.destination,
-    m.vehicle?.plate, m.driver?.fullName, m.cargo?.transportedProduct, m.cargo?.quantity?.toString(), m.cargo?.measurementUnit,
+    m.vehicle?.plate, m.driver?.fullName,
+    m.cargo.map((cargo) => cargo.transportedProduct ?? "").join(" | "),
+    m.cargo.map((cargo) => cargo.quantity?.toString() ?? "").join(" | "),
+    m.cargo.map((cargo) => cargo.measurementUnit ?? "").join(" | "),
     m.totalTripValue?.toString(), m.withholdingTax?.toString(), m.icaWithholding?.toString(), m.netValueToPay?.toString(),
     m.advanceValue?.toString(), m.balanceToPay?.toString(), m.status,
   ]);

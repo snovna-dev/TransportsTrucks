@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ManifestStatus } from "./ManifestStatus";
+import { PdfManifestLinks, type PdfManifestJob } from "./PdfManifestLinks";
 
 interface UploadResponse {
   success: boolean;
@@ -14,12 +15,14 @@ interface UploadResponse {
   message?: string;
   error?: string;
   notManifest?: boolean;
+  documents?: PdfManifestJob[];
 }
 
 export function ManifestUploadForm() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<UploadResponse | null>(null);
+  const multipleDocuments = (result?.documents?.length ?? 0) > 1;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,7 +56,7 @@ export function ManifestUploadForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label htmlFor="manifest-pdf" className="block text-sm font-medium">
-          Manifiesto PDF
+          PDF de manifiestos
         </label>
         <input
           id="manifest-pdf"
@@ -70,20 +73,22 @@ export function ManifestUploadForm() {
         disabled={loading || !file}
         className="rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-50"
       >
-        {loading ? "Procesando el PDF..." : "Cargar manifiesto"}
+        {loading ? "Procesando el PDF..." : "Cargar PDF"}
       </button>
 
       {result && (
         <div className={`space-y-2 rounded-md border p-4 text-sm ${result.success ? "" : "border-red-300 bg-red-50 text-red-800"}`}>
           {result.success ? (
             <>
-              <div className="flex items-center gap-2">
-                Estado: {result.status && <ManifestStatus status={result.status} />}
-              </div>
+              {!multipleDocuments && (
+                <div className="flex items-center gap-2">
+                  Estado: {result.status && <ManifestStatus status={result.status} />}
+                </div>
+              )}
               {result.message && (
                 <p>
                   {result.message}{" "}
-                  {result.duplicate && result.jobId && (
+                  {!multipleDocuments && result.duplicate && result.jobId && (
                     <Link
                       className="text-blue-700 underline"
                       href={result.manifestId ? `/manifests/${result.manifestId}` : `/manifests/review/${result.jobId}`}
@@ -93,7 +98,7 @@ export function ManifestUploadForm() {
                   )}
                 </p>
               )}
-              {result.status === "COMPLETED" && result.manifestId && (
+              {!multipleDocuments && result.status === "COMPLETED" && result.manifestId && (
                 <p>
                   Manifiesto guardado.{" "}
                   <Link className="text-blue-700 underline" href={`/manifests/${result.manifestId}`}>
@@ -101,7 +106,7 @@ export function ManifestUploadForm() {
                   </Link>
                 </p>
               )}
-              {result.status === "REVIEW_REQUIRED" && result.jobId && (
+              {!multipleDocuments && result.status === "REVIEW_REQUIRED" && result.jobId && (
                 <p>
                   {result.blockingFields ? `${result.blockingFields} campo(s) necesitan revisión. ` : ""}
                   <Link className="text-blue-700 underline" href={`/manifests/review/${result.jobId}`}>
@@ -125,6 +130,7 @@ export function ManifestUploadForm() {
               )}
             </>
           )}
+          {result.documents && <PdfManifestLinks documents={result.documents} />}
         </div>
       )}
     </form>

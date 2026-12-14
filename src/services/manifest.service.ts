@@ -7,7 +7,7 @@ import {
     ManifestStatus,
 } from "../generated/prisma/enums";
 import type { PrismaClient } from "../generated/prisma/client";
-import type { ExtractedField, ManifestExtraction } from "../types/manifest-extraction";
+import type { ExtractedField, ManifestExtraction, RemittanceExtraction } from "../types/manifest-extraction";
 
 export interface PersistManifestInput {
     extractionResult: Pick<
@@ -202,6 +202,7 @@ async function findExistingManifest(
     tx: TransactionClient,
     manifestNumber: string,
     authorizationNumber: string | null,
+    jobId?: bigint | null,
 ) {
     const [byManifest, byAuthorization] = await Promise.all([
         tx.manifest.findUnique({ where: { manifestNumber } }),
@@ -214,6 +215,21 @@ async function findExistingManifest(
         throw new ManifestValidationError(
             `Conflicto de unicidad: el manifiesto ${manifestNumber} y la autorización ${authorizationNumber} pertenecen a registros diferentes.`,
         );
+    }
+
+    if (!byManifest && byAuthorization && jobId) {
+        const groupedJob = await tx.manifestJob.findFirst({
+            where: {
+                id: jobId,
+                OR: [{ sourceJobId: { not: null } }, { documentJobs: { some: {} } }],
+            },
+            select: { id: true },
+        });
+        if (groupedJob) {
+            throw new ManifestValidationError(
+                `La autorización ${authorizationNumber} ya pertenece al manifiesto ${byAuthorization.manifestNumber}. Verifica el número y la autorización de este documento.`,
+            );
+        }
     }
 
     return byManifest ?? byAuthorization ?? null;
@@ -236,19 +252,31 @@ export async function persistManifest(
     );
     const authorizationNumber = extraction.manifest.authorizationNumber.value || null;
     const issueDate = requiredValue(extraction.manifest.issueDate, "manifest.issueDate");
-    const remittanceNumber = requiredValue(
-        extraction.cargo.remittanceNumber,
-        "cargo.remittanceNumber",
-    );
-
     if (!input.reviewed && extractionResult.blockingReviewFields.length > 0) {
         throw new ManifestValidationError(
             `La extracción tiene ${extractionResult.blockingReviewFields.length} campo(s) obligatorio(s) pendientes de revisión.`,
         );
     }
 
-    validateTextLength(extraction.manifest.policyOwnerName.value, 200, "manifest.policyOwnerName");
-    validateTextLength(extraction.cargo.transportedProduct.value, 300, "cargo.transportedProduct");
+    const remittances: RemittanceExtraction[] = [
+        {
+            cargo: extraction.cargo,
+            sender: extraction.sender,
+            recipient: extraction.recipient,
+            cargoOwner: extraction.cargoOwner,
+            policyOwnerName: extraction.manifest.policyOwnerName,
+        },
+        ...(extraction.additionalRemittances ?? []),
+    ];
+    const cargoRows = remittances.map((row, index) => {
+        const prefix = index === 0 ? "" : `additionalRemittances.${index - 1}.`;
+        const numberPath = `${prefix}cargo.remittanceNumber`;
+        const remittanceNumber = requiredValue(row.cargo.remittanceNumber, numberPath);
+        validateTextLength(remittanceNumber, 50, numberPath);
+        validateTextLength(row.policyOwnerName.value, 200, index === 0 ? "manifest.policyOwnerName" : `${prefix}policyOwnerName`);
+        validateTextLength(row.cargo.transportedProduct.value, 300, `${prefix}cargo.transportedProduct`);
+        return { ...row, remittanceNumber, position: index + 1 };
+    });
 
     const manifestStatus = ManifestStatus.COMPLETED;
     const reviewStatus = input.reviewed
@@ -267,7 +295,7 @@ export async function persistManifest(
         const recipient = await upsertPersonOrCompany(tx, extraction.recipient);
         const cargoOwner = await upsertPersonOrCompany(tx, extraction.cargoOwner);
 
-        const existingManifest = await findExistingManifest(tx, manifestNumber, authorizationNumber);
+        const existingManifest = await findExistingManifest(tx, manifestNumber, authorizationNumber, input.jobId);
 
         const manifestData = {
             companyId: company.id,
@@ -315,22 +343,39 @@ export async function persistManifest(
                   data: { ...manifestData, createdAt: now },
               });
 
-        const cargoData = {
-            remittanceNumber,
-            measurementUnit: extraction.cargo.measurementUnit.value,
-            quantity: extraction.cargo.quantity.value,
-            nature: extraction.cargo.nature.value,
-            packaging: extraction.cargo.packaging.value,
-            productCode: extraction.cargo.productCode.value,
-            transportedProduct: extraction.cargo.transportedProduct.value,
-            updatedAt: now,
-        };
-
-        await tx.cargo.upsert({
-            where: { manifestId: manifest.id },
-            create: { manifestId: manifest.id, ...cargoData, createdAt: now },
-            update: cargoData,
-        });
+        for (const { cargo, remittanceNumber, position, ...row } of cargoRows) {
+            const parties = position === 1
+                ? [sender, recipient, cargoOwner]
+                : await Promise.all([
+                      upsertPersonOrCompany(tx, row.sender),
+                      upsertPersonOrCompany(tx, row.recipient),
+                      upsertPersonOrCompany(tx, row.cargoOwner),
+                  ]);
+            const [rowSender, rowRecipient, rowOwner] = parties;
+            const cargoData = {
+                remittanceNumber,
+                measurementUnit: cargo.measurementUnit.value,
+                quantity: cargo.quantity.value,
+                nature: cargo.nature.value,
+                packaging: cargo.packaging.value,
+                productCode: cargo.productCode.value,
+                transportedProduct: cargo.transportedProduct.value,
+                policyOwnerName: row.policyOwnerName.value,
+                senderId: rowSender?.id ?? null,
+                recipientId: rowRecipient?.id ?? null,
+                cargoOwnerId: rowOwner?.id ?? null,
+                updatedAt: now,
+            };
+            await tx.cargo.upsert({
+                where: { manifestId_position: { manifestId: manifest.id, position } },
+                create: { manifestId: manifest.id, position, ...cargoData, createdAt: now },
+                update: cargoData,
+            });
+        }
+        // Las extracciones antiguas carecen de la lista y solo actualizan su primera remesa.
+        if (extraction.additionalRemittances !== undefined && existingManifest) {
+            await tx.cargo.deleteMany({ where: { manifestId: manifest.id, position: { gt: cargoRows.length } } });
+        }
 
         const extractedJson = JSON.parse(JSON.stringify(extraction));
 

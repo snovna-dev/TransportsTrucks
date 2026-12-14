@@ -1161,13 +1161,14 @@ function capConfidence(extraction: ManifestExtraction, max: number): ManifestExt
 /** Combina dos extracciones: gana `primary` cuando tiene valor. */
 function mergeExtractions(primary: ManifestExtraction, fallback: ManifestExtraction): ManifestExtraction {
   const result = JSON.parse(JSON.stringify(fallback)) as Record<string, Record<string, ExtractedField<unknown>>>;
-  const source = primary as unknown as Record<string, Record<string, ExtractedField<unknown>>>;
+  const { additionalRemittances, ...primaryFields } = primary;
+  const source = primaryFields as unknown as Record<string, Record<string, ExtractedField<unknown>>>;
   for (const [group, fields] of Object.entries(source)) {
     for (const [key, field] of Object.entries(fields)) {
       if (field.value !== null && result[group]) result[group][key] = field;
     }
   }
-  return result as unknown as ManifestExtraction;
+  return { ...result, additionalRemittances: additionalRemittances ?? fallback.additionalRemittances } as unknown as ManifestExtraction;
 }
 
 /**
@@ -1179,7 +1180,7 @@ function mergeExtractions(primary: ManifestExtraction, fallback: ManifestExtract
 export function parseManifestDocument(input: {
   text: string;
   firstPageItems?: StructuredTextItem[];
-}): { extraction: ManifestExtraction; variant: ManifestVariant; remittanceCount?: number } {
+}): { extraction: ManifestExtraction; variant: ManifestVariant } {
   const lines = parseSections(input.text).lines;
   const grid = input.firstPageItems ? toGridItems(input.firstPageItems) : [];
 
@@ -1192,16 +1193,21 @@ export function parseManifestDocument(input: {
     // coordenadas generaliza a otros manifiestos del mismo formato.
     const pacar = ManifestExtractionSchema.parse(parsePacar(lines));
     if (grid.length > 0 && isRndcBTemplate(grid)) {
-      const { extraction, remittanceCount } = parseRndcBTemplate(grid);
-      const generic = ManifestExtractionSchema.parse(extraction);
-      return { variant: "PACAR", extraction: mergeExtractions(pacar, generic), remittanceCount };
+      const generic = ManifestExtractionSchema.parse(parseRndcBTemplate(grid));
+      if (generic.additionalRemittances?.length) {
+        // Usa las mismas columnas tanto para la primera remesa como para las siguientes.
+        pacar.cargo = generic.cargo;
+        pacar.sender = generic.sender;
+        pacar.recipient = generic.recipient;
+        pacar.manifest.policyOwnerName = generic.manifest.policyOwnerName;
+      }
+      return { variant: "PACAR", extraction: mergeExtractions(pacar, generic) };
     }
     return { variant: "PACAR", extraction: pacar };
   }
 
   if (grid.length > 0 && isRndcBTemplate(grid)) {
-    const { extraction, remittanceCount } = parseRndcBTemplate(grid);
-    return { variant: "RNDC_B", extraction: ManifestExtractionSchema.parse(extraction), remittanceCount };
+    return { variant: "RNDC_B", extraction: ManifestExtractionSchema.parse(parseRndcBTemplate(grid)) };
   }
 
   const extraction = buildExtraction(input.text);

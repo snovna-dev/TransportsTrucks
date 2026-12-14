@@ -12,7 +12,7 @@ function grid(boxes: TextBox[]): GridItem[] {
     .sort((a, b) => b.y - a.y || a.x - b.x);
 }
 
-test("lee la primera remesa RNDC sin mezclar producto, partes ni dueño de póliza", () => {
+test("lee ambas remesas RNDC sin mezclar producto, partes ni dueño de póliza", () => {
   const items = grid([
     ["Dueño Póliza", 710, 43, 428],
     ["Nro.Remesa", 40, 34, 416],
@@ -48,8 +48,8 @@ test("lee la primera remesa RNDC sin mezclar producto, partes ni dueño de póli
     ["VALORES", 111, 36, 350],
   ]);
 
-  const { extraction, remittanceCount } = parseRndcBTemplate(items);
-  assert.equal(remittanceCount, 2);
+  const extraction = parseRndcBTemplate(items);
+  assert.equal(extraction.additionalRemittances?.length, 1);
   assert.equal(extraction.manifest.policyOwnerName.value, "TRANSPORTADORA EJEMPLO");
   assert.equal(extraction.sender.identificationNumber.value, "900001001");
   assert.equal(extraction.sender.name.value, "REMITENTE UNO");
@@ -62,4 +62,11 @@ test("lee la primera remesa RNDC sin mezclar producto, partes ni dueño de póli
   assert.equal(extraction.cargo.packaging.value, "CONTENEDOR 40 PIES");
   assert.equal(extraction.cargo.productCode.value, "000215");
   assert.equal(extraction.cargo.transportedProduct.value, "MAQUINARIA");
+  const second = extraction.additionalRemittances?.[0];
+  assert.equal(second?.cargo.remittanceNumber.value, "0000011002");
+  assert.equal(second?.cargo.quantity.value, 3000);
+  assert.equal(second?.cargo.transportedProduct.value, "REPUESTOS");
+  assert.equal(second?.sender.identificationNumber.value, "900001002");
+  assert.equal(second?.recipient.identificationNumber.value, "900001001");
+  assert.equal(second?.policyOwnerName.value, "OTRA TRANSPORTADORA");
 });

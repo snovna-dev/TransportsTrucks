@@ -7,7 +7,7 @@ export const maxDuration = 26;
 
 /**
  * POST /api/manifest-jobs/[id]/process: reprocesa un job (ERROR, QUEUED o,
- * con ?force=1, uno en REVIEW_REQUIRED para volver a extraer desde el PDF).
+ * con ?force=1, uno en REVIEW_REQUIRED o COMPLETED para volver a extraer desde el PDF).
  */
 export async function POST(request: Request, context: IdRouteContext) {
   const id = parseId((await context.params).id);

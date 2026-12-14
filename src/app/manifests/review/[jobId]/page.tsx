@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parseId } from "../../../../lib/api";
 import { MANIFEST_VARIANT_LABELS } from "../../../../lib/manifiestos_parser/manifest-parser";
-import { FIELD_DEFINITIONS } from "../../../../lib/manifest-fields";
+import { getFieldDefinitions } from "../../../../lib/manifest-fields";
 import { formatDateTime, formatJson, formatPercent } from "../../../../lib/format";
 import { getExtractedField } from "../../../../services/extraction.service";
 import { getReviewData } from "../../../../services/review.service";
+import { manifestPdfUrl } from "../../../../services/processing.service";
 import { ManifestReview, type ReviewFieldView } from "../../../../components/manifests/ManifestReview";
 import { ManifestStatus } from "../../../../components/manifests/ManifestStatus";
 import { ReprocessButton } from "../../../../components/manifests/ReprocessButton";
+import { PdfManifestLinks } from "../../../../components/manifests/PdfManifestLinks";
 
 export const dynamic = "force-dynamic";
 
@@ -18,14 +20,14 @@ export default async function ReviewJobPage({ params }: { params: Promise<{ jobI
 
   const data = await getReviewData(id);
   if (!data) notFound();
-  const { job, stored, evaluation } = data;
+  const { job, stored, evaluation, documents } = data;
 
   const flags = new Map(
     (evaluation?.reviewFields ?? []).map((field) => [field.path, field.required ? "blocking" : "warning"] as const),
   );
 
   const fields: ReviewFieldView[] = stored
-    ? FIELD_DEFINITIONS.flatMap((definition) => {
+    ? getFieldDefinitions(stored.extraction.additionalRemittances?.length ?? 0).flatMap((definition) => {
         const field = getExtractedField(stored.extraction, definition.path);
         if (!field) return [];
         return [
@@ -68,9 +70,15 @@ export default async function ReviewJobPage({ params }: { params: Promise<{ jobI
         <p className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{job.errorMessage}</p>
       )}
 
+      {documents.length > 1 && (
+        <div className="mb-4">
+          <PdfManifestLinks documents={documents} activeJobId={job.id} />
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="h-[80vh] overflow-hidden rounded-md border lg:sticky lg:top-4">
-          <iframe src={`/api/manifest-jobs/${job.id}/pdf`} title="PDF del manifiesto" className="h-full w-full" />
+          <iframe src={manifestPdfUrl(job.id, job.firstPage)} title="PDF del manifiesto" className="h-full w-full" />
         </div>
 
         <div>
@@ -86,7 +94,7 @@ export default async function ReviewJobPage({ params }: { params: Promise<{ jobI
           ) : !stored ? (
             <p className="rounded border p-3 text-sm">No hay datos extraídos. Use “Volver a extraer del PDF”.</p>
           ) : (
-            <ManifestReview jobId={job.id.toString()} fields={fields} />
+            <ManifestReview key={job.attempts} jobId={job.id.toString()} fields={fields} />
           )}
 
           {job.corrections.length > 0 && (

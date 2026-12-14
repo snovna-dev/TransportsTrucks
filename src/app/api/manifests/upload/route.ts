@@ -5,13 +5,14 @@ import { publishManifestJob } from "../../../../lib/pubsub";
 import {
   createManifestJob,
   getProcessingMode,
+  listPdfManifestJobs,
   markManifestJobError,
   markManifestJobQueued,
   updateManifestJobStorage,
 } from "../../../../services/manifest-job.service";
 import { processManifestJob } from "../../../../services/processing.service";
-import { extractPdfText, PdfExtractionError } from "../../../../lib/manifiestos_parser/pdf";
-import { checkManifestDocument } from "../../../../lib/manifiestos_parser/document-check";
+import { extractPdfText, PdfExtractionError, type PdfExtractionResult } from "../../../../lib/manifiestos_parser/pdf";
+import { checkManifestPdf } from "../../../../lib/manifiestos_parser/document-check";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,9 +57,10 @@ export async function POST(request: Request) {
 
     // Solo se aceptan manifiestos: una remesa, una orden de cargue u otro
     // documento se rechaza aquí, sin guardar el archivo ni crear el cargue.
+    let pdf: PdfExtractionResult;
     try {
-      const pdf = await extractPdfText(buffer);
-      const check = checkManifestDocument(pdf.text);
+      pdf = await extractPdfText(buffer);
+      const check = checkManifestPdf(pdf.pageTexts);
       if (!check.ok) return errorResponse(check.reason, 422, { notManifest: true });
     } catch (error) {
       if (error instanceof PdfExtractionError) return errorResponse(error.message, 422);
@@ -81,6 +83,7 @@ export async function POST(request: Request) {
         jobId: job.id,
         status: job.status,
         manifestId: job.manifestId,
+        documents: await listPdfManifestJobs(job.id),
         message: "Este PDF ya había sido cargado anteriormente.",
       });
     }
@@ -117,20 +120,22 @@ export async function POST(request: Request) {
     }
 
     // Modo por defecto: con ~8 manifiestos al mes se procesa en la misma petición.
-    const result = await processManifestJob(job.id);
+    const result = await processManifestJob(job.id, { pdf });
+    const success = result.status !== "ERROR" || Boolean(result.documents?.some((document) => document.status !== "ERROR"));
 
     return jsonResponse(
       {
-        success: result.status !== "ERROR",
+        success,
         duplicate: false,
         jobId: job.id,
         status: result.status,
         manifestId: result.manifestId,
         overallConfidence: result.overallConfidence,
         blockingFields: result.blockingFields,
+        documents: result.documents,
         error: result.error,
       },
-      { status: result.status === "ERROR" ? 500 : 201 },
+      { status: success ? 201 : 500 },
     );
   } catch (error) {
     console.error("POST /api/manifests/upload", error);

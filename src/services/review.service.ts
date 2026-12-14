@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma";
 import { ManifestJobStatus } from "../generated/prisma/enums";
-import { FIELD_DEFINITIONS, getFieldDefinition, type FieldDefinition } from "../lib/manifest-fields";
+import { getFieldDefinition, getFieldDefinitions, type FieldDefinition } from "../lib/manifest-fields";
 import {
     evaluateExtraction,
     getExtractedField,
@@ -8,6 +8,7 @@ import {
 } from "./extraction.service";
 import { ManifestValidationError, persistManifest } from "./manifest.service";
 import { manifestPdfUrl } from "./processing.service";
+import { listPdfManifestJobs } from "./manifest-job.service";
 import { parseStoredExtraction, toStoredExtraction, type StoredExtraction } from "./stored-extraction";
 import type { ManifestExtraction } from "../types/manifest-extraction";
 
@@ -57,6 +58,8 @@ async function loadReviewableJob(jobId: bigint) {
             extractedJson: true,
             originalFileName: true,
             fileHash: true,
+            firstPage: true,
+            sourceJob: { select: { fileHash: true } },
         },
     });
 
@@ -156,7 +159,8 @@ export async function completeReview(jobId: bigint, values: ReviewValues = {}) {
     const extraction = stored.extraction;
     const corrections = applyValues(extraction, values);
 
-    const missing = FIELD_DEFINITIONS.filter((definition) => {
+    const definitions = getFieldDefinitions(extraction.additionalRemittances?.length ?? 0);
+    const missing = definitions.filter((definition) => {
         if (definition.requirement !== "MUST_HAVE") return false;
         const field = getExtractedField(extraction, definition.path);
         return !field || field.value === null || field.value === "";
@@ -189,8 +193,8 @@ export async function completeReview(jobId: bigint, values: ReviewValues = {}) {
                 blockingReviewFields: evaluation.blockingReviewFields,
             },
             pdfFileName: job.originalFileName,
-            pdfFileHash: job.fileHash,
-            pdfFileUrl: manifestPdfUrl(jobId),
+            pdfFileHash: job.sourceJob?.fileHash ?? job.fileHash,
+            pdfFileUrl: manifestPdfUrl(jobId, job.firstPage),
             jobId,
             reviewed: true,
         });
@@ -215,6 +219,9 @@ export async function getReviewData(jobId: bigint) {
             id: true,
             status: true,
             originalFileName: true,
+            sourceJobId: true,
+            firstPage: true,
+            attempts: true,
             overallConfidence: true,
             errorMessage: true,
             extractedJson: true,
@@ -227,5 +234,6 @@ export async function getReviewData(jobId: bigint) {
 
     const stored = parseStoredExtraction(job.extractedJson);
     const evaluation = stored ? evaluateExtraction(stored.extraction) : null;
-    return { job, stored, evaluation };
+    const documents = await listPdfManifestJobs(job.sourceJobId ?? job.id);
+    return { job, stored, evaluation, documents };
 }

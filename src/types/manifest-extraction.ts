@@ -104,6 +104,14 @@ export interface CargoExtraction {
   transportedProduct: ExtractedField<string>;
 }
 
+export interface RemittanceExtraction {
+  cargo: CargoExtraction;
+  cargoOwner: PersonOrCompanyExtraction;
+  sender: PersonOrCompanyExtraction;
+  recipient: PersonOrCompanyExtraction;
+  policyOwnerName: ExtractedField<string>;
+}
+
 export interface ManifestExtraction {
   company: CompanyExtraction;
   manifest: ManifestExtractionData;
@@ -115,4 +123,5 @@ export interface ManifestExtraction {
   sender: PersonOrCompanyExtraction;
   recipient: PersonOrCompanyExtraction;
   cargo: CargoExtraction;
+  additionalRemittances?: RemittanceExtraction[];
 }

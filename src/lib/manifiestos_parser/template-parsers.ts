@@ -2,6 +2,7 @@ import type {
   ExtractedField,
   ManifestExtraction,
   ManifestSection,
+  RemittanceExtraction,
 } from "../../types/manifest-extraction";
 import {
   cellText,
@@ -230,23 +231,73 @@ function person(cells: PersonCells, section: ManifestSection) {
   };
 }
 
+type RemittanceParty = { id: string | null; name: string | null };
+
+function remittance(
+  cargo: ManifestExtraction["cargo"],
+  sender: RemittanceParty,
+  recipient: RemittanceParty,
+  policyOwnerName: string | null,
+): RemittanceExtraction {
+  return {
+    cargo,
+    sender: {
+      identificationNumber: field(sender.id, "SENDER", "NIT/CC remitente", isNit),
+      name: field(sender.name, "SENDER", "Nombre remitente"),
+    },
+    recipient: {
+      identificationNumber: field(recipient.id, "RECIPIENT", "NIT/CC destinatario", isNit),
+      name: field(recipient.name, "RECIPIENT", "Nombre destinatario"),
+    },
+    cargoOwner: {
+      identificationNumber: emptyField("RECIPIENT"),
+      name: emptyField("RECIPIENT"),
+    },
+    policyOwnerName: field(policyOwnerName, "RECIPIENT", "Dueño Póliza"),
+  };
+}
+
+function splitRemittanceRows<K extends string>(
+  cells: TableCells<K>,
+  numberCells: GridItem[] | undefined,
+  rowStarts: GridItem[],
+): TableCells<K>[] {
+  const numbers = (numberCells ?? []).filter((item) => isDigits(item.text));
+  if (numbers.length < 2) return [cells];
+
+  const boundaries = numbers.slice(1).map((number, index) => {
+    const midpoint = (numbers[index]!.y + number.y) / 2;
+    // El texto de remitente o destinatario puede empezar más arriba que su número de remesa.
+    return Math.max(number.y, ...rowStarts.filter((item) => item.y < midpoint).map((item) => item.y));
+  });
+
+  return numbers.map((_, index) => {
+    const top = boundaries[index - 1] ?? Infinity;
+    const bottom = boundaries[index] ?? -Infinity;
+    const row: TableCells<K> = {};
+    for (const key of Object.keys(cells) as K[]) {
+      row[key] = cells[key]?.filter((item) => item.y <= top && item.y > bottom);
+    }
+    return row;
+  });
+}
+
 function finish(input: {
   company: ManifestExtraction["company"];
-  manifest: Omit<ManifestExtraction["manifest"], keyof ReturnType<typeof readPayment>>;
+  manifest: Omit<ManifestExtraction["manifest"], keyof ReturnType<typeof readPayment> | "policyOwnerName">;
   payment: ReturnType<typeof readPayment>;
   holder: PersonCells;
   driver: PersonCells;
   vehicleHolder: PersonCells;
   vehicle: ManifestExtraction["vehicle"];
-  sender: { id: string | null; name: string | null };
-  recipient: { id: string | null; name: string | null };
-  cargo: ManifestExtraction["cargo"];
+  remittances: RemittanceExtraction[];
 }): ManifestExtraction {
   const holder = person(input.holder, "VEHICLE_AND_DRIVER");
   const driver = person(input.driver, "DRIVER");
+  const [first, ...additionalRemittances] = input.remittances;
   return {
     company: input.company,
-    manifest: { ...input.manifest, ...input.payment },
+    manifest: { ...input.manifest, ...input.payment, policyOwnerName: first!.policyOwnerName },
     manifestHolder: holder,
     driver: {
       identificationNumber: driver.identificationNumber,
@@ -258,19 +309,11 @@ function finish(input: {
     },
     vehicleHolder: person(input.vehicleHolder, "VEHICLE_HOLDER"),
     vehicle: input.vehicle,
-    cargoOwner: {
-      identificationNumber: emptyField("RECIPIENT"),
-      name: emptyField("RECIPIENT"),
-    },
-    sender: {
-      identificationNumber: field(input.sender.id, "SENDER", "NIT/CC remitente", isNit),
-      name: field(input.sender.name, "SENDER", "Nombre remitente"),
-    },
-    recipient: {
-      identificationNumber: field(input.recipient.id, "RECIPIENT", "NIT/CC destinatario", isNit),
-      name: field(input.recipient.name, "RECIPIENT", "Nombre destinatario"),
-    },
-    cargo: input.cargo,
+    cargoOwner: first!.cargoOwner,
+    sender: first!.sender,
+    recipient: first!.recipient,
+    cargo: first!.cargo,
+    additionalRemittances,
   };
 }
 
@@ -362,9 +405,33 @@ export function parseOplTemplate(items: GridItem[]): ManifestExtraction {
       ignore: [/^NOMBRE \/ RAZON SOCIAL$/, /^DIRECCION$/],
     },
   );
-  // Remitente y destinatario: renglón 1 = NIT/CC, renglón 2 = nombre, renglón 3 = dirección.
-  const senderRows = cargo.sender ? groupRows(cargo.sender) : [];
-  const recipientRows = cargo.recipient ? groupRows(cargo.recipient) : [];
+  const rowStarts = [
+    ...(cargo.unit ?? []),
+    ...(cargo.quantity ?? []),
+    ...(cargo.nature ?? []),
+    ...(cargo.owner ?? []),
+    ...(cargo.sender ?? []).filter((item) => isId(item.text)),
+    ...(cargo.recipient ?? []).filter((item) => isId(item.text)),
+  ];
+  const remittances = splitRemittanceRows(cargo, cargo.remittance, rowStarts).map((row) => {
+    // Cada parte tiene el NIT/CC en el primer renglón y el nombre en el segundo.
+    const senderRows = groupRows(row.sender ?? []);
+    const recipientRows = groupRows(row.recipient ?? []);
+    return remittance(
+      {
+        remittanceNumber: field(clean(cellText(row.remittance)), "CARGO", "Número Remesa", isDigits),
+        measurementUnit: field(clean(cellText(row.unit))?.toUpperCase(), "CARGO", "Unidad-Medida"),
+        quantity: field(parseQuantityValue(cellText(row.quantity)), "CARGO", "Cantidad a Cargar", isNumber),
+        nature: field(clean(cellText(row.nature)), "CARGO", "Naturaleza"),
+        packaging: field(clean(cellText(row.packaging)), "CARGO", "Empaque"),
+        productCode: field(clean(cellText(row.code)), "CARGO", "Código Producto"),
+        transportedProduct: field(clean(cellText(row.description)), "CARGO", "Descripción producto"),
+      },
+      { id: firstNumber(senderRows[0] ?? null), name: clean(senderRows[1]) },
+      { id: firstNumber(recipientRows[0] ?? null), name: clean(recipientRows[1]) },
+      clean(cellText(row.owner)),
+    );
+  });
 
   return finish({
     company: {
@@ -382,24 +449,13 @@ export function parseOplTemplate(items: GridItem[]): ManifestExtraction {
       origin: field(clean(cellText(info.origin)), "MANIFEST_INFORMATION", "Origen Viaje"),
       intermediateCity: field(clean(cellText(info.intermediate)), "MANIFEST_INFORMATION", "Ciudad intermedia"),
       destination: field(clean(cellText(info.destination)), "MANIFEST_INFORMATION", "Destino Viaje"),
-      policyOwnerName: field(clean(cellText(cargo.owner)), "RECIPIENT", "Dueño Póliza"),
     },
     payment: readPayment(items),
     holder,
     driver,
     vehicleHolder,
     vehicle: readVehicle(vehicle),
-    sender: { id: firstNumber(senderRows[0] ?? null), name: clean(senderRows[1]) },
-    recipient: { id: firstNumber(recipientRows[0] ?? null), name: clean(recipientRows[1]) },
-    cargo: {
-      remittanceNumber: field(clean(cellText(cargo.remittance)), "CARGO", "Número Remesa", isDigits),
-      measurementUnit: field(clean(cellText(cargo.unit))?.toUpperCase(), "CARGO", "Unidad-Medida"),
-      quantity: field(parseQuantityValue(cellText(cargo.quantity)), "CARGO", "Cantidad a Cargar", isNumber),
-      nature: field(clean(cellText(cargo.nature)), "CARGO", "Naturaleza"),
-      packaging: field(clean(cellText(cargo.packaging)), "CARGO", "Empaque"),
-      productCode: field(clean(cellText(cargo.code)), "CARGO", "Código Producto"),
-      transportedProduct: field(clean(cellText(cargo.description)), "CARGO", "Descripción producto"),
-    },
+    remittances,
   });
 }
 
@@ -457,29 +513,33 @@ function readRndcBCargo(items: GridItem[]) {
     },
   );
 
-  const remittances = (cargo.remittance ?? []).filter((item) => isDigits(item.text));
-  const [first, second] = remittances;
-  if (first && second) {
-    // Los nombres y el dueño de póliza pueden empezar por encima del número de
-    // remesa. Ubica el inicio de la segunda fila antes de unir textos de una celda.
-    const midpoint = (first.y + second.y) / 2;
-    const rowStarts = [
-      ...(cargo.unit ?? []),
-      ...(cargo.quantity ?? []),
-      ...(cargo.nature ?? []),
-      ...(cargo.owner ?? []),
-      ...(cargo.senderId ?? []),
-      ...(cargo.recipientId ?? []),
-      ...(cargo.senderDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
-      ...(cargo.recipientDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
-    ];
-    const secondRowTop = Math.max(second.y, ...rowStarts.filter((item) => item.y < midpoint).map((item) => item.y));
-    for (const key of Object.keys(cargo) as Array<keyof typeof cargo>) {
-      cargo[key] = cargo[key]?.filter((item) => item.y > secondRowTop);
-    }
-  }
-
-  return { cargo, remittanceCount: remittances.length };
+  const rowStarts = [
+    ...(cargo.unit ?? []),
+    ...(cargo.quantity ?? []),
+    ...(cargo.nature ?? []),
+    ...(cargo.owner ?? []),
+    ...(cargo.senderId ?? []),
+    ...(cargo.recipientId ?? []),
+    ...(cargo.senderDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
+    ...(cargo.recipientDetails ?? []).filter((item) => PARTY_ID_AND_NAME.test(item.text)),
+  ];
+  return splitRemittanceRows(cargo, cargo.remittance, rowStarts).map((row) => {
+    const { packaging, productCode, description } = readRndcBProduct(row.product ?? []);
+    return remittance(
+      {
+        remittanceNumber: field(clean(cellText(row.remittance)), "CARGO", "Nro.Remesa", isDigits),
+        measurementUnit: field(clean(cellText(row.unit))?.toUpperCase(), "CARGO", "Unidad de medida"),
+        quantity: field(parseQuantityValue(cellText(row.quantity)), "CARGO", "Cantidad", isNumber),
+        nature: field(clean(cellText(row.nature)), "CARGO", "Naturaleza"),
+        packaging: field(packaging, "CARGO", "Empaque"),
+        productCode: field(productCode, "CARGO", "Código de producto"),
+        transportedProduct: field(description, "CARGO", "Producto transportado"),
+      },
+      readRndcBParty(row.senderDetails, row.senderId, row.senderName),
+      readRndcBParty(row.recipientDetails, row.recipientId, row.recipientName),
+      clean(cellText(row.owner)),
+    );
+  });
 }
 
 function readRndcBParty(details: GridItem[] | undefined, id: GridItem[] | undefined, name: GridItem[] | undefined) {
@@ -520,7 +580,7 @@ function readRndcBProduct(items: GridItem[]) {
   };
 }
 
-export function parseRndcBTemplate(items: GridItem[]): { extraction: ManifestExtraction; remittanceCount: number } {
+export function parseRndcBTemplate(items: GridItem[]): ManifestExtraction {
   const company = readCompany(items);
   const address = clean(valueBelow(items, company.nitLabel, { maxDy: 22, requireOverlap: true })?.text);
   const city = clean(valueBelow(items, company.phoneItem, { maxDy: 22, requireOverlap: true })?.text);
@@ -569,10 +629,7 @@ export function parseRndcBTemplate(items: GridItem[]): { extraction: ManifestExt
     { align: "overlap", depth: 12 },
   );
 
-  const { cargo, remittanceCount } = readRndcBCargo(items);
-  const { packaging, productCode, description } = readRndcBProduct(cargo.product ?? []);
-
-  const extraction = finish({
+  return finish({
     company: {
       nit: field(company.nit, "HEADER", "NIT", isNit),
       name: field(company.name, "HEADER", "Empresa"),
@@ -588,24 +645,12 @@ export function parseRndcBTemplate(items: GridItem[]): { extraction: ManifestExt
       origin: field(clean(cellText(info.origin)), "MANIFEST_INFORMATION", "Origen del viaje"),
       intermediateCity: field(clean(cellText(info.intermediate)), "MANIFEST_INFORMATION", "Ciudad intermedia"),
       destination: field(clean(cellText(info.destination)), "MANIFEST_INFORMATION", "Destino final del viaje"),
-      policyOwnerName: field(clean(cellText(cargo.owner)), "RECIPIENT", "Dueño Póliza"),
     },
     payment: readPayment(items),
     holder,
     driver,
     vehicleHolder,
     vehicle: readVehicle(vehicle),
-    sender: readRndcBParty(cargo.senderDetails, cargo.senderId, cargo.senderName),
-    recipient: readRndcBParty(cargo.recipientDetails, cargo.recipientId, cargo.recipientName),
-    cargo: {
-      remittanceNumber: field(clean(cellText(cargo.remittance)), "CARGO", "Nro.Remesa", isDigits),
-      measurementUnit: field(clean(cellText(cargo.unit))?.toUpperCase(), "CARGO", "Unidad de medida"),
-      quantity: field(parseQuantityValue(cellText(cargo.quantity)), "CARGO", "Cantidad", isNumber),
-      nature: field(clean(cellText(cargo.nature)), "CARGO", "Naturaleza"),
-      packaging: field(packaging, "CARGO", "Empaque"),
-      productCode: field(productCode, "CARGO", "Código de producto"),
-      transportedProduct: field(description, "CARGO", "Producto transportado"),
-    },
+    remittances: readRndcBCargo(items),
   });
-  return { extraction, remittanceCount };
 }

@@ -520,7 +520,7 @@ export type ManifestWhereInput = {
   cargoOwner?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
   sender?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
   recipient?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
-  cargo?: Prisma.XOR<Prisma.CargoNullableScalarRelationFilter, Prisma.CargoWhereInput> | null
+  cargo?: Prisma.CargoListRelationFilter
   processing?: Prisma.XOR<Prisma.ManifestProcessingNullableScalarRelationFilter, Prisma.ManifestProcessingWhereInput> | null
   jobs?: Prisma.ManifestJobListRelationFilter
   corrections?: Prisma.ManifestFieldCorrectionListRelationFilter
@@ -570,7 +570,7 @@ export type ManifestOrderByWithRelationInput = {
   cargoOwner?: Prisma.PersonOrCompanyOrderByWithRelationInput
   sender?: Prisma.PersonOrCompanyOrderByWithRelationInput
   recipient?: Prisma.PersonOrCompanyOrderByWithRelationInput
-  cargo?: Prisma.CargoOrderByWithRelationInput
+  cargo?: Prisma.CargoOrderByRelationAggregateInput
   processing?: Prisma.ManifestProcessingOrderByWithRelationInput
   jobs?: Prisma.ManifestJobOrderByRelationAggregateInput
   corrections?: Prisma.ManifestFieldCorrectionOrderByRelationAggregateInput
@@ -623,7 +623,7 @@ export type ManifestWhereUniqueInput = Prisma.AtLeast<{
   cargoOwner?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
   sender?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
   recipient?: Prisma.XOR<Prisma.PersonOrCompanyNullableScalarRelationFilter, Prisma.PersonOrCompanyWhereInput> | null
-  cargo?: Prisma.XOR<Prisma.CargoNullableScalarRelationFilter, Prisma.CargoWhereInput> | null
+  cargo?: Prisma.CargoListRelationFilter
   processing?: Prisma.XOR<Prisma.ManifestProcessingNullableScalarRelationFilter, Prisma.ManifestProcessingWhereInput> | null
   jobs?: Prisma.ManifestJobListRelationFilter
   corrections?: Prisma.ManifestFieldCorrectionListRelationFilter
@@ -749,7 +749,7 @@ export type ManifestCreateInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -791,7 +791,7 @@ export type ManifestUncheckedCreateInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -833,7 +833,7 @@ export type ManifestUpdateInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -875,7 +875,7 @@ export type ManifestUncheckedUpdateInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -1600,7 +1600,7 @@ export type ManifestCreateWithoutCompanyInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -1641,7 +1641,7 @@ export type ManifestUncheckedCreateWithoutCompanyInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -1749,7 +1749,7 @@ export type ManifestCreateWithoutDriverInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -1790,7 +1790,7 @@ export type ManifestUncheckedCreateWithoutDriverInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -1857,7 +1857,7 @@ export type ManifestCreateWithoutVehicleHolderInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -1898,7 +1898,7 @@ export type ManifestUncheckedCreateWithoutVehicleHolderInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -1965,7 +1965,7 @@ export type ManifestCreateWithoutManifestHolderInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -2006,7 +2006,7 @@ export type ManifestUncheckedCreateWithoutManifestHolderInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -2073,7 +2073,7 @@ export type ManifestCreateWithoutVehicleInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -2114,7 +2114,7 @@ export type ManifestUncheckedCreateWithoutVehicleInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -2181,7 +2181,7 @@ export type ManifestCreateWithoutCargoOwnerInput = {
   manifestHolder?: Prisma.ManifestHolderCreateNestedOneWithoutManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -2222,7 +2222,7 @@ export type ManifestUncheckedCreateWithoutCargoOwnerInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -2273,7 +2273,7 @@ export type ManifestCreateWithoutSenderInput = {
   manifestHolder?: Prisma.ManifestHolderCreateNestedOneWithoutManifestsInput
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -2314,7 +2314,7 @@ export type ManifestUncheckedCreateWithoutSenderInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -2365,7 +2365,7 @@ export type ManifestCreateWithoutRecipientInput = {
   manifestHolder?: Prisma.ManifestHolderCreateNestedOneWithoutManifestsInput
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
@@ -2406,7 +2406,7 @@ export type ManifestUncheckedCreateWithoutRecipientInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
@@ -2686,7 +2686,7 @@ export type ManifestCreateWithoutProcessingInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
 }
@@ -2727,7 +2727,7 @@ export type ManifestUncheckedCreateWithoutProcessingInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
 }
@@ -2784,7 +2784,7 @@ export type ManifestUpdateWithoutProcessingInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
 }
@@ -2825,7 +2825,7 @@ export type ManifestUncheckedUpdateWithoutProcessingInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
 }
@@ -2866,7 +2866,7 @@ export type ManifestCreateWithoutJobsInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionCreateNestedManyWithoutManifestInput
 }
@@ -2907,7 +2907,7 @@ export type ManifestUncheckedCreateWithoutJobsInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedCreateNestedManyWithoutManifestInput
 }
@@ -2964,7 +2964,7 @@ export type ManifestUpdateWithoutJobsInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
 }
@@ -3005,7 +3005,7 @@ export type ManifestUncheckedUpdateWithoutJobsInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
 }
@@ -3046,7 +3046,7 @@ export type ManifestCreateWithoutCorrectionsInput = {
   cargoOwner?: Prisma.PersonOrCompanyCreateNestedOneWithoutCargoOwnerManifestsInput
   sender?: Prisma.PersonOrCompanyCreateNestedOneWithoutSenderManifestsInput
   recipient?: Prisma.PersonOrCompanyCreateNestedOneWithoutRecipientManifestsInput
-  cargo?: Prisma.CargoCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobCreateNestedManyWithoutManifestInput
 }
@@ -3087,7 +3087,7 @@ export type ManifestUncheckedCreateWithoutCorrectionsInput = {
   status?: $Enums.ManifestStatus
   createdAt?: Date | string
   updatedAt?: Date | string | null
-  cargo?: Prisma.CargoUncheckedCreateNestedOneWithoutManifestInput
+  cargo?: Prisma.CargoUncheckedCreateNestedManyWithoutManifestInput
   processing?: Prisma.ManifestProcessingUncheckedCreateNestedOneWithoutManifestInput
   jobs?: Prisma.ManifestJobUncheckedCreateNestedManyWithoutManifestInput
 }
@@ -3144,7 +3144,7 @@ export type ManifestUpdateWithoutCorrectionsInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
 }
@@ -3185,7 +3185,7 @@ export type ManifestUncheckedUpdateWithoutCorrectionsInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
 }
@@ -3262,7 +3262,7 @@ export type ManifestUpdateWithoutCompanyInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -3303,7 +3303,7 @@ export type ManifestUncheckedUpdateWithoutCompanyInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -3418,7 +3418,7 @@ export type ManifestUpdateWithoutDriverInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -3459,7 +3459,7 @@ export type ManifestUncheckedUpdateWithoutDriverInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -3574,7 +3574,7 @@ export type ManifestUpdateWithoutVehicleHolderInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -3615,7 +3615,7 @@ export type ManifestUncheckedUpdateWithoutVehicleHolderInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -3730,7 +3730,7 @@ export type ManifestUpdateWithoutManifestHolderInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -3771,7 +3771,7 @@ export type ManifestUncheckedUpdateWithoutManifestHolderInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -3886,7 +3886,7 @@ export type ManifestUpdateWithoutVehicleInput = {
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -3927,7 +3927,7 @@ export type ManifestUncheckedUpdateWithoutVehicleInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -4116,7 +4116,7 @@ export type ManifestUpdateWithoutCargoOwnerInput = {
   manifestHolder?: Prisma.ManifestHolderUpdateOneWithoutManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -4157,7 +4157,7 @@ export type ManifestUncheckedUpdateWithoutCargoOwnerInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -4235,7 +4235,7 @@ export type ManifestUpdateWithoutSenderInput = {
   manifestHolder?: Prisma.ManifestHolderUpdateOneWithoutManifestsNestedInput
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   recipient?: Prisma.PersonOrCompanyUpdateOneWithoutRecipientManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -4276,7 +4276,7 @@ export type ManifestUncheckedUpdateWithoutSenderInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -4354,7 +4354,7 @@ export type ManifestUpdateWithoutRecipientInput = {
   manifestHolder?: Prisma.ManifestHolderUpdateOneWithoutManifestsNestedInput
   cargoOwner?: Prisma.PersonOrCompanyUpdateOneWithoutCargoOwnerManifestsNestedInput
   sender?: Prisma.PersonOrCompanyUpdateOneWithoutSenderManifestsNestedInput
-  cargo?: Prisma.CargoUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUpdateManyWithoutManifestNestedInput
@@ -4395,7 +4395,7 @@ export type ManifestUncheckedUpdateWithoutRecipientInput = {
   status?: Prisma.EnumManifestStatusFieldUpdateOperationsInput | $Enums.ManifestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cargo?: Prisma.CargoUncheckedUpdateOneWithoutManifestNestedInput
+  cargo?: Prisma.CargoUncheckedUpdateManyWithoutManifestNestedInput
   processing?: Prisma.ManifestProcessingUncheckedUpdateOneWithoutManifestNestedInput
   jobs?: Prisma.ManifestJobUncheckedUpdateManyWithoutManifestNestedInput
   corrections?: Prisma.ManifestFieldCorrectionUncheckedUpdateManyWithoutManifestNestedInput
@@ -4444,11 +4444,13 @@ export type ManifestUncheckedUpdateManyWithoutRecipientInput = {
  */
 
 export type ManifestCountOutputType = {
+  cargo: number
   jobs: number
   corrections: number
 }
 
 export type ManifestCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cargo?: boolean | ManifestCountOutputTypeCountCargoArgs
   jobs?: boolean | ManifestCountOutputTypeCountJobsArgs
   corrections?: boolean | ManifestCountOutputTypeCountCorrectionsArgs
 }
@@ -4461,6 +4463,13 @@ export type ManifestCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the ManifestCountOutputType
    */
   select?: Prisma.ManifestCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ManifestCountOutputType without action
+ */
+export type ManifestCountOutputTypeCountCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CargoWhereInput
 }
 
 /**
@@ -4707,7 +4716,7 @@ export type $ManifestPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     cargoOwner: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
     sender: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
     recipient: Prisma.$PersonOrCompanyPayload<ExtArgs> | null
-    cargo: Prisma.$CargoPayload<ExtArgs> | null
+    cargo: Prisma.$CargoPayload<ExtArgs>[]
     processing: Prisma.$ManifestProcessingPayload<ExtArgs> | null
     jobs: Prisma.$ManifestJobPayload<ExtArgs>[]
     corrections: Prisma.$ManifestFieldCorrectionPayload<ExtArgs>[]
@@ -5150,7 +5159,7 @@ export interface Prisma__ManifestClient<T, Null = never, ExtArgs extends runtime
   cargoOwner<T extends Prisma.Manifest$cargoOwnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$cargoOwnerArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sender<T extends Prisma.Manifest$senderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$senderArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recipient<T extends Prisma.Manifest$recipientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$recipientArgs<ExtArgs>>): Prisma.Prisma__PersonOrCompanyClient<runtime.Types.Result.GetResult<Prisma.$PersonOrCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  cargo<T extends Prisma.Manifest$cargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$cargoArgs<ExtArgs>>): Prisma.Prisma__CargoClient<runtime.Types.Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cargo<T extends Prisma.Manifest$cargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$cargoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   processing<T extends Prisma.Manifest$processingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$processingArgs<ExtArgs>>): Prisma.Prisma__ManifestProcessingClient<runtime.Types.Result.GetResult<Prisma.$ManifestProcessingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   jobs<T extends Prisma.Manifest$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   corrections<T extends Prisma.Manifest$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Manifest$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManifestFieldCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5768,6 +5777,11 @@ export type Manifest$cargoArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.CargoInclude<ExtArgs> | null
   where?: Prisma.CargoWhereInput
+  orderBy?: Prisma.CargoOrderByWithRelationInput | Prisma.CargoOrderByWithRelationInput[]
+  cursor?: Prisma.CargoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CargoScalarFieldEnum | Prisma.CargoScalarFieldEnum[]
 }
 
 /**

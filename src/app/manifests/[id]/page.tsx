@@ -5,6 +5,7 @@ import { prisma } from "../../../lib/prisma";
 import { getFieldLabel } from "../../../lib/manifest-fields";
 import { formatDate, formatDateTime, formatJson, formatMoney, formatNumber, formatPercent } from "../../../lib/format";
 import { ManifestStatus } from "../../../components/manifests/ManifestStatus";
+import { manifestPdfUrl } from "../../../services/processing.service";
 
 export const dynamic = "force-dynamic";
 
@@ -41,11 +42,11 @@ export default async function ManifestDetailPage({ params }: { params: Promise<{
       cargoOwner: true,
       sender: true,
       recipient: true,
-      cargo: true,
+      cargo: { orderBy: { position: "asc" }, include: { sender: true, recipient: true, cargoOwner: true } },
       processing: { select: { reviewStatus: true, overallConfidence: true, attempts: true, completedAt: true } },
       jobs: {
         orderBy: { createdAt: "desc" },
-        select: { id: true, originalFileName: true, status: true, createdAt: true, reviewedAt: true },
+        select: { id: true, firstPage: true, originalFileName: true, status: true, createdAt: true, reviewedAt: true },
       },
       corrections: { orderBy: { createdAt: "asc" } },
     },
@@ -65,7 +66,7 @@ export default async function ManifestDetailPage({ params }: { params: Promise<{
         <ManifestStatus status={m.status} />
         {latestJob && (
           <a
-            href={`/api/manifest-jobs/${latestJob.id}/pdf`}
+            href={manifestPdfUrl(latestJob.id, latestJob.firstPage)}
             target="_blank"
             className="ml-auto rounded border px-3 py-1.5 text-sm hover:bg-slate-50"
           >
@@ -146,17 +147,23 @@ export default async function ManifestDetailPage({ params }: { params: Promise<{
             ["Propietario de la carga", m.cargoOwner ? `${m.cargoOwner.name}${m.cargoOwner.identificationNumber ? ` (${m.cargoOwner.identificationNumber})` : ""}` : null],
           ]}
         />
-        <Card
-          title="Carga"
-          rows={[
-            ["Remesa", m.cargo?.remittanceNumber],
-            ["Producto", m.cargo?.transportedProduct],
-            ["Código de producto", m.cargo?.productCode],
-            ["Cantidad", m.cargo?.quantity ? `${formatNumber(m.cargo.quantity)} ${m.cargo.measurementUnit ?? ""}` : null],
-            ["Naturaleza", m.cargo?.nature],
-            ["Empaque", m.cargo?.packaging],
-          ]}
-        />
+        {m.cargo.map((cargo) => (
+          <Card
+            key={cargo.id.toString()}
+            title={`Remesa ${cargo.remittanceNumber}`}
+            rows={[
+              ["Producto", cargo.transportedProduct],
+              ["Código de producto", cargo.productCode],
+              ["Cantidad", cargo.quantity === null ? null : `${formatNumber(cargo.quantity)} ${cargo.measurementUnit ?? ""}`],
+              ["Naturaleza", cargo.nature],
+              ["Empaque", cargo.packaging],
+              ["Remitente", cargo.sender?.name],
+              ["Destinatario", cargo.recipient?.name],
+              ["Propietario de la carga", cargo.cargoOwner?.name],
+              ["Tomador de la póliza", cargo.policyOwnerName],
+            ]}
+          />
+        ))}
         <Card
           title="Procesamiento"
           rows={[
@@ -204,13 +211,14 @@ export default async function ManifestDetailPage({ params }: { params: Promise<{
             {m.jobs.map((job) => (
               <li key={job.id.toString()} className="flex items-center gap-2">
                 <ManifestStatus status={job.status} />
-                <a href={`/api/manifest-jobs/${job.id}/pdf`} target="_blank" className="text-blue-700 hover:underline">
+                <a href={manifestPdfUrl(job.id, job.firstPage)} target="_blank" className="text-blue-700 hover:underline">
                   {job.originalFileName}
                 </a>
                 <span className="text-slate-500">
                   {formatDateTime(job.createdAt)}
                   {job.reviewedAt ? ` · revisado ${formatDateTime(job.reviewedAt)}` : ""}
                 </span>
+                <Link href={`/manifests/review/${job.id}`} className="text-blue-700 hover:underline">Ver cargue</Link>
               </li>
             ))}
           </ul>

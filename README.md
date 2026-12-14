@@ -2,6 +2,8 @@
 
 Carga de PDF de manifiestos electrónicos de carga (RNDC), extracción automática, revisión manual de los campos dudosos y consulta.
 
+Un PDF puede contener varios manifiestos, cada uno con su propio estado de revisión. Las páginas «ORIGINAL» y «COPIA» se reconocen por su identidad y se procesa el original cuando está disponible. Cada remesa de las tablas RNDC y OPL queda asociada al manifiesto correspondiente.
+
 ## Flujo
 
 ```text
@@ -39,7 +41,7 @@ Carga de PDF de manifiestos electrónicos de carga (RNDC), extracción automáti
 | `GET /api/manifest-jobs/[id]` | Job, extracción y campos a revisar. |
 | `PATCH /api/manifest-jobs/[id]/review` | `{ "values": { "manifest.authorizationNumber": "123" } }` guarda correcciones. |
 | `POST /api/manifest-jobs/[id]/complete` | Aplica `values` (opcional), confirma lo demás y guarda el Manifest. |
-| `POST /api/manifest-jobs/[id]/process` | Reprocesa (`?force=1` vuelve a extraer un job en revisión). |
+| `POST /api/manifest-jobs/[id]/process` | Reprocesa (`?force=1` vuelve a extraer un cargue en revisión o completado). |
 | `GET /api/manifest-jobs/[id]/pdf` | PDF original (sin enlaces públicos de Drive). |
 | `POST /api/manifest-jobs/worker?token=…` | Push de Pub/Sub (solo con `PROCESSING_MODE=pubsub`). |
 | `GET /api/google/drive/authorize` | Obtiene el refresh token de Drive (solo con `GOOGLE_OAUTH_SETUP_ENABLED=true`). |
@@ -97,6 +99,13 @@ Cambios de schema de este paso (todos compatibles con datos existentes):
 
 Con Clever Cloud se usa `prisma db push` (no `migrate dev`, que necesita la shadow database).
 
+Para actualizar una instalación existente, aplica el SQL junto con la publicación del código nuevo. El SQL conserva las remesas y los cargues existentes.
+
+```powershell
+npx prisma db execute --file prisma/upgrade-pdf-manifests.sql
+npm run db:generate
+```
+
 ## Scripts
 
 ```powershell
@@ -114,5 +123,4 @@ npm run test:processing -- "ruta\a.pdf"   # crea el job y lo procesa contra la B
 
 ## Pendiente (decisiones abiertas)
 
-- Remesas 1:N (`Remittance`) para manifiestos multiparada: hoy `Cargo` sigue siendo 1:1.
 - `ManifestProcessing` sigue siendo 1:1 con `Manifest` (último procesamiento); el historial de intentos vive en `ManifestJob.attempts` y en las correcciones.
